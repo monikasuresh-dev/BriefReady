@@ -1,0 +1,61 @@
+{
+  "months": "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec",
+  "minPlausibleYear": 2026,
+  "maxPlausibleYear": 2036,
+  "absolutePatterns": [
+    "\\d{1,2}(?:st|nd|rd|th)?\\s+of\\s+(?:MONTHS)(?:,?\\s+\\d{4})?",
+    "\\d{1,2}(?:st|nd|rd|th)?\\s+(?:MONTHS)(?:,?\\s+\\d{4})?",
+    "(?:MONTHS)\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+\\d{4})?",
+    "\\d{1,2}/\\d{1,2}/\\d{2,4}",
+    "\\d{4}-\\d{2}-\\d{2}"
+  ],
+  "durationRangePatterns": [
+    "(?:within\\s+|in\\s+)?(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten)\\s*(?:to|-|or)\\s*(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten)\\s+(?:days?|weeks?|months?)"
+  ],
+  "durationPatterns": [
+    "within\\s+(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten)\\s+(?:days?|weeks?|months?)",
+    "in\\s+(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten)\\s+(?:days?|weeks?|months?)",
+    "(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten)\\s+(?:days?|weeks?|months?)(?:\\s+from\\s+now)?"
+  ],
+  "relativePatterns": [
+    "(?:early|mid|late)[\\s-]+(?:MONTHS)(?:\\s+\\d{4})?",
+    "(?:end|start|beginning)\\s+of\\s+(?:MONTHS)(?:\\s+\\d{4})?",
+    "q[1-4](?:\\s+\\d{4})?",
+    "next\\s+week",
+    "next\\s+month",
+    "next\\s+quarter",
+    "this\\s+quarter",
+    "(?:this|next)\\s+(?:spring|summer|autumn|fall|winter)",
+    "tomorrow",
+    "this\\s+weekend",
+    "end\\s+of\\s+(?:the\\s+)?(?:month|week|year|quarter)",
+    "next\\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)",
+    "by\\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)",
+    "this\\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
+  ],
+  "cueWords": [
+    "by",
+    "before",
+    "until",
+    "due",
+    "launch",
+    "live",
+    "deliver",
+    "delivery",
+    "ready",
+    "finish",
+    "complete",
+    "deadline",
+    "target",
+    "no later than"
+  ],
+  "reasons": {
+    "relative": "A relative or broad timeframe. It can mean different dates depending on when the message was sent.",
+    "durationRange": "A duration range was given rather than one firm deadline.",
+    "noRole": "A date appears but its role is not clear.",
+    "deadline": "A clear deadline date was given.",
+    "invalidCalendar": "This date is not a valid calendar day. Confirm the exact date with the client.",
+    "implausibleYear": "The year on this date looks already past or out of range. Confirm the intended year."
+  },
+  "question": "What date would you like this live by, and is that date fixed?"
+}

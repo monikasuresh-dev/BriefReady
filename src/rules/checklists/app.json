@@ -1,0 +1,116 @@
+{
+  "projectType": "app",
+  "decisions": [
+    {
+      "id": "platforms",
+      "label": "Target platforms (iOS, Android, web)",
+      "priority": "Blocking",
+      "coveredByTopics": ["platform-hosting", "platforms"],
+      "cues": [],
+      "reason": "Target platforms determine the technology stack and build effort.",
+      "question": "Should this run on iOS, Android, the web, or all of them?"
+    },
+    {
+      "id": "core-features",
+      "label": "Core user features",
+      "priority": "Blocking",
+      "coveredByTopics": ["features"],
+      "cues": [],
+      "reason": "The core actions users take in the app are not yet clear.",
+      "question": "What are the main things a user must be able to do in version one?"
+    },
+    {
+      "id": "user-roles",
+      "label": "User roles and permissions",
+      "priority": "Blocking",
+      "coveredByTopics": ["features:user-roles", "user-roles"],
+      "cues": [
+        { "id": "cue-app-roles", "pattern": "\\b(?:admin|customer|vendor|roles|permissions)\\b", "label": "Confirmed", "value": "roles" }
+      ],
+      "reason": "Different user types require separate screens and access rules.",
+      "question": "Which types of users will use the app, and what can each do?"
+    },
+    {
+      "id": "deadline",
+      "label": "Target launch date",
+      "priority": "Blocking",
+      "coveredByTopics": ["deadline"],
+      "cues": [],
+      "reason": "Without a target date, it is hard to plan milestones.",
+      "question": "What date would you like this live by, and is that date fixed?"
+    },
+    {
+      "id": "accounts-login",
+      "label": "Accounts and sign-in",
+      "priority": "Important",
+      "coveredByTopics": ["features:login"],
+      "cues": [],
+      "reason": "It is not clear whether users need accounts or can use the app without signing in.",
+      "question": "Do users need to create accounts and log in?"
+    },
+    {
+      "id": "data-backend",
+      "label": "Data storage and backend",
+      "priority": "Important",
+      "coveredByTopics": ["data-backend", "features:api-integration"],
+      "cues": [
+        { "id": "cue-app-backend", "pattern": "\\b(?:database|backend|back-end|api|server)\\b", "label": "Confirmed", "value": "backend" }
+      ],
+      "reason": "Syncing data across devices requires a backend and database.",
+      "question": "Do you already have a backend or API, or do we need to build one?"
+    },
+    {
+      "id": "third-party",
+      "label": "Third-party integrations",
+      "priority": "Important",
+      "coveredByTopics": ["features:payments", "third-party"],
+      "cues": [
+        { "id": "cue-app-third-party", "pattern": "\\b(?:stripe|paypal|razorpay|maps|sms|twilio|firebase)\\b", "label": "Confirmed", "value": "integrations" }
+      ],
+      "reason": "External services affect cost, accounts and testing.",
+      "question": "Which external services (such as payments, maps or SMS) does the app need?"
+    },
+    {
+      "id": "design-supplied",
+      "label": "UI designs or wireframes",
+      "priority": "Important",
+      "coveredByTopics": ["design-supplied"],
+      "cues": [
+        { "id": "cue-app-design", "pattern": "\\b(?:figma|mockups|mockup|wireframes|wireframe|sketch)\\b", "label": "Confirmed", "value": "designs" }
+      ],
+      "reason": "Designing screens from scratch adds a separate design phase.",
+      "question": "Will you supply Figma designs or wireframes, or should we design the screens?"
+    },
+    {
+      "id": "launch-route",
+      "label": "App store publishing",
+      "priority": "Important",
+      "coveredByTopics": ["launch-route"],
+      "cues": [
+        { "id": "cue-app-store", "pattern": "\\b(?:app store|play store|google play|testflight)\\b", "label": "Confirmed", "value": "app store" }
+      ],
+      "reason": "Store review and developer accounts take extra lead time.",
+      "question": "Do you need help publishing to the App Store or Google Play?"
+    },
+    {
+      "id": "done-approval",
+      "label": "Approval and revisions",
+      "priority": "Important",
+      "coveredByTopics": ["done-approval", "revisions"],
+      "cues": [
+        { "id": "cue-app-approval", "pattern": "\\b(?:approve|approval|sign-off|sign off|acceptance)\\b", "label": "Confirmed", "value": "stated" }
+      ],
+      "reason": "Clear sign-off rules keep testing and launch predictable.",
+      "question": "Who gives the final sign-off, and how many rounds of changes should we plan for?"
+    },
+    {
+      "id": "budget",
+      "label": "Budget range",
+      "priority": "Important",
+      "coveredByTopics": ["budget"],
+      "cues": [],
+      "reason": "A budget range helps decide what fits in version one.",
+      "question": "Do you have a budget range in mind for version one?"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": "0.1.0",
+  "abbreviations": [
+    "e.g.",
+    "i.e.",
+    "vs.",
+    "etc.",
+    "mr.",
+    "mrs.",
+    "ms.",
+    "dr.",
+    "prof.",
+    "approx.",
+    "no.",
+    "st.",
+    "inc.",
+    "ltd.",
+    "co.",
+    "fig.",
+    "est.",
+    "incl.",
+    "max.",
+    "min."
+  ],
+  "mayEndSentence": ["etc.", "inc.", "ltd.", "co."]
+}

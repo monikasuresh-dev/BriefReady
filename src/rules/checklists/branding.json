@@ -1,0 +1,54 @@
+{
+  "projectType": "branding",
+  "decisions": [
+    {
+      "id": "deliverables-formats",
+      "label": "Required deliverables and file formats",
+      "priority": "Blocking",
+      "coveredByTopics": ["deliverables-formats", "items"],
+      "cues": [
+        { "id": "cue-brand-formats", "pattern": "\\b(?:png|svg|pdf|vector|eps|ai|business card|letterhead)\\b", "label": "Confirmed", "value": "formats" }
+      ],
+      "reason": "Print and web uses require different file formats and colour modes.",
+      "question": "Which items and file formats (such as SVG, PNG or print PDF) do you need?"
+    },
+    {
+      "id": "deadline",
+      "label": "Target completion date",
+      "priority": "Blocking",
+      "coveredByTopics": ["deadline"],
+      "cues": [],
+      "reason": "Without a target date, it is hard to schedule concept and feedback rounds.",
+      "question": "What date would you like the final files by, and is that date fixed?"
+    },
+    {
+      "id": "style-references",
+      "label": "Style direction and references",
+      "priority": "Important",
+      "coveredByTopics": ["style"],
+      "cues": [],
+      "reason": "Sharing styles you like or dislike avoids off-target concepts.",
+      "question": "Can you share two or three logos or brands whose style feels right to you?"
+    },
+    {
+      "id": "usage",
+      "label": "Where the brand will be used",
+      "priority": "Important",
+      "coveredByTopics": ["usage"],
+      "cues": [
+        { "id": "cue-brand-usage", "pattern": "\\b(?:print|web|signage|packaging|social media|merch|app icon)\\b", "label": "Confirmed", "value": "usage" }
+      ],
+      "reason": "A logo for packaging or signage needs different detail than one for social media.",
+      "question": "Where will the branding be used most (for example web, print, packaging or signage)?"
+    },
+    {
+      "id": "revisions",
+      "label": "Revision rounds",
+      "priority": "Important",
+      "coveredByTopics": ["revisions"],
+      "cues": [],
+      "reason": "Agreeing on revision rounds keeps concept exploration focused.",
+      "question": "How many concepts and rounds of revisions should we include?"
+    }
+  ]
+}

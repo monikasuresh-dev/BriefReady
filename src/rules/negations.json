@@ -1,0 +1,56 @@
+{
+  "negators": [
+    {
+      "id": "neg-no-need-for",
+      "patterns": ["no need for", "no need to"],
+      "priority": "Important",
+      "reason": "The client explicitly excluded this item.",
+      "question": "Just to confirm, should we leave this out completely?"
+    },
+    {
+      "id": "neg-do-not-need",
+      "patterns": ["do not need", "don't need", "doesn't need", "does not need", "won't need", "will not need"],
+      "priority": "Important",
+      "reason": "The client explicitly excluded this item.",
+      "question": "Just to confirm, should we leave this out completely?"
+    },
+    {
+      "id": "neg-not-required",
+      "patterns": ["not required", "not needed"],
+      "priority": "Important",
+      "reason": "The client explicitly excluded this item.",
+      "question": "Just to confirm, should we leave this out completely?"
+    },
+    {
+      "id": "neg-without",
+      "patterns": ["without", "excluding", "exclude", "skip", "instead of", "rather than"],
+      "priority": "Important",
+      "reason": "The client explicitly excluded this item.",
+      "question": "Just to confirm, should we leave this out completely?"
+    },
+    {
+      "id": "neg-no",
+      "patterns": ["no", "not", "never"],
+      "priority": "Important",
+      "reason": "The client explicitly excluded this item.",
+      "question": "Just to confirm, should we leave this out completely?"
+    }
+  ],
+  "trailingTokens": ["needed", "required", "necessary"],
+  "ignorePhrases": [
+    "not sure",
+    "no later than",
+    "no problem",
+    "no worries",
+    "no doubt",
+    "no idea",
+    "not only",
+    "not just",
+    "not yet",
+    "no rush"
+  ],
+  "unknownReason": "The client explicitly said this is not needed.",
+  "unknownQuestion": "Just to confirm, should we leave this out completely?",
+  "featureReason": "The client explicitly excluded this feature.",
+  "featureQuestion": "Just to confirm, should we leave this feature out completely?"
+}

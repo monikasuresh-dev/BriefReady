@@ -1,0 +1,121 @@
+{
+  "numberWord": "one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty",
+  "subjects": [
+    {
+      "id": "pages",
+      "topic": "pages",
+      "unit": "page",
+      "nounPattern": "pages?|pagers?",
+      "reason": "An exact page count was given.",
+      "question": "Which pages should the site have (for example Home, About, Services and Contact)?"
+    },
+    {
+      "id": "revisions",
+      "topic": "revisions",
+      "unit": "revision",
+      "nounPattern": "revisions?|rounds?\\s+of\\s+(?:revisions?|changes?|edits?)",
+      "reason": "An exact number of revision rounds was given.",
+      "question": "How many rounds of changes should we plan for?"
+    },
+    {
+      "id": "word-count",
+      "topic": "word-count",
+      "unit": "word",
+      "nounPattern": "words?",
+      "reason": "An exact word count was given.",
+      "question": "Is that word count fixed, or can it vary a little?"
+    },
+    {
+      "id": "video-length",
+      "topic": "video-length",
+      "unit": "minute",
+      "nounPattern": "minutes?|seconds?|mins?|secs?|hours?|hrs?",
+      "reason": "An exact video length was given.",
+      "question": "Is that length fixed, or can it vary a little?"
+    },
+    {
+      "id": "items",
+      "topic": "items",
+      "unit": "item",
+      "nounPattern": "logo\\s+concepts?|concepts?|products?|screens?|designs?|options?|banners?|posts?",
+      "reason": "An exact count was given.",
+      "question": "Is that count fixed, or can it vary a little?"
+    }
+  ],
+  "pageList": {
+    "names": [
+      "home(?:page)?",
+      "about(?:\\s+us)?",
+      "services?",
+      "contact(?:\\s+us)?",
+      "pricing",
+      "faqs?",
+      "portfolio",
+      "our\\s+work",
+      "team",
+      "careers?",
+      "testimonials?"
+    ],
+    "openEndTail": "\\s*(?:,\\s*)?(?:etc\\.?|and\\s+more|and\\s+so\\s+on|or\\s+similar)",
+    "confirmedReason": "Specific page names were listed by the client.",
+    "unclearReason": "Page names were listed, but the list ends open-ended.",
+    "question": "Are those all the pages you need, or should we include any others?"
+  },
+  "range": {
+    "reason": "A range or approximate number.",
+    "question": "Can you give an exact number instead of a range?"
+  },
+  "budgetRange": {
+    "pattern": "(?:between\\s+)?(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)\\s?[\\d,]+(?:\\.\\d+)?k?\\s*(?:to|-|and|or)\\s*(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)?\\s?[\\d,]+(?:\\.\\d+)?k?|(?:around|about|roughly|approx\\.?|approximately|~)\\s*(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)\\s?[\\d,]+(?:\\.\\d+)?k?",
+    "reason": "A budget range or rough estimate was given rather than one confirmed figure.",
+    "question": "What exact budget ceiling should we plan within for version one?"
+  },
+  "budget": {
+    "currencyPattern": "(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)\\s?[\\d,]+(?:\\.\\d+)?(?:k|\\s?lakhs?)?|[\\d,]+(?:\\.\\d+)?(?:k|\\s+lakhs?)?\\s?(?:rupees?|dollars?|rs\\.?|inr|usd|gbp|eur)|[\\d,]+(?:\\.\\d+)?\\s+lakhs?|budget\\s+of\\s+(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)?\\s?[\\d,]+(?:\\.\\d+)?k?",
+    "cueWords": [
+      "budget",
+      "spend",
+      "spending",
+      "project cost",
+      "total cost",
+      "cost cap",
+      "max cost",
+      "cost limit",
+      "pay",
+      "paying",
+      "payment",
+      "fee",
+      "quote",
+      "cap",
+      "capped",
+      "limit",
+      "ceiling",
+      "max",
+      "maximum",
+      "under",
+      "within",
+      "allocated",
+      "allocation",
+      "funding",
+      "fund",
+      "funds",
+      "compensation",
+      "fixed price",
+      "fixed-price",
+      "estimate",
+      "estimated",
+      "total",
+      "project value",
+      "worth",
+      "available"
+    ],
+    "reason": "A specific budget figure was given.",
+    "unclearRoleReason": "An amount is mentioned, but not whether it is the project budget.",
+    "question": "Is that budget fixed, or can it flex for the right result?"
+  },
+  "vagueBudget": {
+    "terms": ["tight budget", "cheap", "affordable", "low budget", "limited budget", "small budget", "shoestring budget"],
+    "reason": "No amount is given.",
+    "question": "Do you have a budget range in mind?"
+  }
+}
