@@ -1,0 +1,59 @@
+/* Design tokens ported from the demo design (Part A, section A6). Both tones live here. */
+:root,
+[data-tone='pale'] {
+  --bg-page: #f4e7d4;
+  --bg-sand: #e4c194;
+  --bg-sand-soft: #edd6b7;
+  --bg-surface: #fbf6ee;
+  --bg-surface-muted: #f2e5d2;
+  --bg-contrast: #1b1510;
+  --bg-contrast-elevated: #271f18;
+  --ink-primary: #1a140f;
+  --ink-secondary: #4a3b2c;
+  --ink-muted: #6e5a46;
+  --ink-on-contrast: #f6ecdd;
+  --ink-on-contrast-muted: #cbb394;
+  --border-subtle: rgba(26, 20, 15, 0.13);
+  --border-strong: rgba(26, 20, 15, 0.26);
+  --accent-confirmed-bg: #dff0ec;
+  --accent-confirmed-ink: #11574e;
+  --accent-confirmed-border: #8ec5bc;
+  --accent-unclear-bg: #fae6cd;
+  --accent-unclear-ink: #8f4707;
+  --accent-unclear-border: #d99f62;
+  --accent-missing-bg: #f8e0dd;
+  --accent-missing-ink: #922626;
+  --accent-missing-border: #d88f8a;
+  --accent-teal: #155e55;
+  --accent-amber: #a8560b;
+  --brand-sand: #e4c194;
+}
+
+[data-tone='dark'] {
+  --bg-page: #15110d;
+  --bg-sand: #211a13;
+  --bg-sand-soft: #2a2118;
+  --bg-surface: #1e1711;
+  --bg-surface-muted: #292017;
+  --bg-contrast: #e4c194;
+  --bg-contrast-elevated: #d8b180;
+  --ink-primary: #f6ead9;
+  --ink-secondary: #d7c0a3;
+  --ink-muted: #a68d6f;
+  --ink-on-contrast: #1a140f;
+  --ink-on-contrast-muted: #4b3a29;
+  --border-subtle: rgba(228, 193, 148, 0.16);
+  --border-strong: rgba(228, 193, 148, 0.34);
+  --accent-confirmed-bg: rgba(45, 168, 150, 0.16);
+  --accent-confirmed-ink: #72decb;
+  --accent-confirmed-border: rgba(114, 222, 203, 0.35);
+  --accent-unclear-bg: rgba(228, 193, 148, 0.18);
+  --accent-unclear-ink: #f0c27b;
+  --accent-unclear-border: rgba(240, 194, 123, 0.42);
+  --accent-missing-bg: rgba(224, 98, 92, 0.16);
+  --accent-missing-ink: #f59c97;
+  --accent-missing-border: rgba(245, 156, 151, 0.36);
+  --accent-teal: #5ec9b7;
+  --accent-amber: #e4c194;
+  --brand-sand: #e4c194;
+}
