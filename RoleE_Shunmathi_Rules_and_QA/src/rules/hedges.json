@@ -1,0 +1,137 @@
+{
+  "entries": [
+    {
+      "id": "hedge-maybe",
+      "patterns": ["maybe"],
+      "priority": "Important",
+      "reason": "The client sounded uncertain.",
+      "question": "Should we include this in the first version, or leave it for later?"
+    },
+    {
+      "id": "hedge-might",
+      "patterns": ["might"],
+      "priority": "Important",
+      "reason": "The client sounded uncertain.",
+      "question": "Should we include this in the first version, or leave it for later?"
+    },
+    {
+      "id": "hedge-possibly",
+      "patterns": ["possibly"],
+      "priority": "Important",
+      "reason": "The client sounded uncertain.",
+      "question": "Should we include this in the first version, or leave it for later?"
+    },
+    {
+      "id": "hedge-perhaps",
+      "patterns": ["perhaps"],
+      "priority": "Important",
+      "reason": "The client sounded uncertain.",
+      "question": "Should we include this in the first version, or leave it for later?"
+    },
+    {
+      "id": "hedge-probably",
+      "patterns": ["probably"],
+      "priority": "Important",
+      "reason": "The client sounded uncertain.",
+      "question": "Should we include this in the first version, or leave it for later?"
+    },
+    {
+      "id": "hedge-if-possible",
+      "patterns": ["if possible"],
+      "priority": "Important",
+      "reason": "Marked as conditional rather than confirmed.",
+      "question": "Is this required for launch, or only if time and budget allow?"
+    },
+    {
+      "id": "hedge-not-sure",
+      "patterns": ["not sure"],
+      "priority": "Important",
+      "reason": "The client said they are not sure yet.",
+      "question": "When do you expect to decide on this?"
+    },
+    {
+      "id": "hedge-or-something",
+      "patterns": ["or something"],
+      "priority": "Important",
+      "reason": "Left open-ended.",
+      "question": "Which specific option would you prefer here?"
+    },
+    {
+      "id": "hedge-or-similar",
+      "patterns": ["or similar"],
+      "priority": "Important",
+      "reason": "Left open-ended.",
+      "question": "Which specific option would you prefer here?"
+    },
+    {
+      "id": "hedge-would-be-nice",
+      "patterns": ["would be nice"],
+      "priority": "Nice to know",
+      "reason": "Described as a nice-to-have rather than a firm requirement.",
+      "question": "Should we treat this as optional, or include it in the scope?"
+    },
+    {
+      "id": "hedge-nice-to-have",
+      "patterns": ["nice to have", "nice-to-have"],
+      "priority": "Nice to know",
+      "reason": "Described as a nice-to-have rather than a firm requirement.",
+      "question": "Should we treat this as optional, or include it in the scope?"
+    },
+    {
+      "id": "hedge-optional",
+      "patterns": ["optional"],
+      "priority": "Nice to know",
+      "reason": "Marked as optional.",
+      "question": "Should we include this in the initial quote?"
+    },
+    {
+      "id": "hedge-if-budget-allows",
+      "patterns": ["if budget allows"],
+      "priority": "Important",
+      "reason": "Depends on the budget.",
+      "question": "Should we quote this as a separate add-on?"
+    },
+    {
+      "id": "hedge-well-see",
+      "patterns": ["we'll see", "we will see"],
+      "priority": "Important",
+      "reason": "Not yet decided.",
+      "question": "Should we leave this out of the first version until you decide?"
+    },
+    {
+      "id": "hedge-i-think",
+      "patterns": ["I think"],
+      "priority": "Important",
+      "reason": "Phrased as a guess rather than a firm decision.",
+      "question": "Can you confirm if this is final?"
+    },
+    {
+      "id": "hedge-something-like",
+      "patterns": ["something like"],
+      "priority": "Important",
+      "reason": "Phrased as an approximation.",
+      "question": "Can you confirm the exact requirement?"
+    },
+    {
+      "id": "hedge-kind-of",
+      "patterns": ["kind of"],
+      "priority": "Important",
+      "reason": "Phrased tentatively.",
+      "question": "Could you clarify what you have in mind here?"
+    },
+    {
+      "id": "hedge-sort-of",
+      "patterns": ["sort of"],
+      "priority": "Important",
+      "reason": "Phrased tentatively.",
+      "question": "Could you clarify what you have in mind here?"
+    },
+    {
+      "id": "hedge-tbd",
+      "patterns": ["TBD", "to be decided"],
+      "priority": "Important",
+      "reason": "Marked as to be decided.",
+      "question": "When do you expect to confirm this?"
+    }
+  ]
+}

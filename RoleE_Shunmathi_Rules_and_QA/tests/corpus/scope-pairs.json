@@ -1,0 +1,307 @@
+{
+  "pairs": [
+    {
+      "id": "sp-01",
+      "v1": "Build a website with 5 pages.",
+      "later": "Actually I want 3 pages.",
+      "expect": [
+        {
+          "subject": "pages",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-02",
+      "v1": "Build a website with five pages.",
+      "later": "Actually I want 8 pages.",
+      "expect": [
+        {
+          "subject": "pages",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-03",
+      "v1": "Launch website by 15 January.",
+      "later": "Can we launch next week?",
+      "expect": [
+        {
+          "subject": "deadline",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-04",
+      "v1": "Build a website. No login needed.",
+      "later": "Users should log in to see orders.",
+      "expect": [
+        {
+          "subject": "features:login",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-05",
+      "v1": "Build a website with user accounts.",
+      "later": "Actually no login needed.",
+      "expect": [
+        {
+          "subject": "features:login",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-06",
+      "v1": "Build a website on WordPress.",
+      "later": "Let us use Shopify instead.",
+      "expect": [
+        {
+          "subject": "platform",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-07",
+      "v1": "Build a website with contact form.",
+      "later": "Please also add a blog.",
+      "expect": [
+        {
+          "subject": "features:blog",
+          "kind": "new"
+        }
+      ]
+    },
+    {
+      "id": "sp-08",
+      "v1": "Build a website with contact form.",
+      "later": "Add newsletter signup too.",
+      "expect": [
+        {
+          "subject": "features:newsletter",
+          "kind": "new"
+        }
+      ]
+    },
+    {
+      "id": "sp-09",
+      "v1": "Build a website with contact form.",
+      "later": "No animations please.",
+      "expect": [
+        {
+          "subject": "features",
+          "kind": "changed"
+        }
+      ]
+    },
+    {
+      "id": "sp-10",
+      "v1": "Build a website.",
+      "later": "We need 6 pages.",
+      "expect": [
+        {
+          "subject": "pages",
+          "kind": "changed"
+        }
+      ]
+    },
+    {
+      "id": "sp-11",
+      "v1": "Build a website.",
+      "later": "Launch by 20 March 2027.",
+      "expect": [
+        {
+          "subject": "deadline",
+          "kind": "changed"
+        }
+      ]
+    },
+    {
+      "id": "sp-12",
+      "v1": "Build a 5-page website.",
+      "later": "Yes, five pages is right.",
+      "expect": []
+    },
+    {
+      "id": "sp-13",
+      "v1": "Launch website by 15 January.",
+      "later": "Launch confirmed by 15th Jan.",
+      "expect": []
+    },
+    {
+      "id": "sp-14",
+      "v1": "Build a 5-page website.",
+      "later": "Maybe 3 pages.",
+      "expect": [
+        {
+          "subject": "pages",
+          "kind": "possible"
+        }
+      ]
+    },
+    {
+      "id": "sp-15",
+      "v1": "Build a website with blog.",
+      "later": "Maybe drop the blog, not sure.",
+      "expect": [
+        {
+          "subject": "features:blog",
+          "kind": "possible"
+        }
+      ]
+    },
+    {
+      "id": "sp-16",
+      "v1": "Build a 5-page website.",
+      "later": "We have 5 products to sell.",
+      "expect": [
+        {
+          "subject": "items",
+          "kind": "new"
+        }
+      ]
+    },
+    {
+      "id": "sp-17",
+      "v1": "Build a 5-page website. No login needed.",
+      "later": "Actually I want 3 pages. Also can we launch by 20 February, add a blog, and users should log in?",
+      "expect": [
+        {
+          "subject": "pages",
+          "kind": "conflict"
+        },
+        {
+          "subject": "features:blog",
+          "kind": "new"
+        },
+        {
+          "subject": "features:login",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-18",
+      "v1": "Build a 5-page website.",
+      "later": "Thanks, looking forward to working together!",
+      "expect": []
+    },
+    {
+      "id": "sp-19",
+      "v1": "Budget is $1000 for the website.",
+      "later": "Budget is now $1500.",
+      "expect": [
+        {
+          "subject": "budget",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-20",
+      "v1": "Budget is $1000 for the website.",
+      "later": "Budget is 1000 USD.",
+      "expect": []
+    },
+    {
+      "id": "sp-21",
+      "v1": "2 rounds of revisions for the logo.",
+      "later": "We need 4 rounds of revisions.",
+      "expect": [
+        {
+          "subject": "revisions",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-22",
+      "v1": "2 rounds of revisions for the logo.",
+      "later": "2 rounds of revisions is fine.",
+      "expect": []
+    },
+    {
+      "id": "sp-23",
+      "v1": "Write an 800 words article.",
+      "later": "Make it 1200 words.",
+      "expect": [
+        {
+          "subject": "word-count",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-24",
+      "v1": "Edit a 2 minute video.",
+      "later": "Make it a 60-second video.",
+      "expect": [
+        {
+          "subject": "video-length",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-25",
+      "v1": "Edit a 2 minute video.",
+      "later": "120-second video is good.",
+      "expect": []
+    },
+    {
+      "id": "sp-26",
+      "v1": "Mobile app for iOS.",
+      "later": "Release on Android instead.",
+      "expect": [
+        {
+          "subject": "platform",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-27",
+      "v1": "Mobile app for iPhone.",
+      "later": "Yes, iOS is the target.",
+      "expect": []
+    },
+    {
+      "id": "sp-28",
+      "v1": "Website with contact form.",
+      "later": "Add online booking.",
+      "expect": [
+        {
+          "subject": "features:booking",
+          "kind": "new"
+        }
+      ]
+    },
+    {
+      "id": "sp-29",
+      "v1": "Website with Stripe payments.",
+      "later": "No payments needed.",
+      "expect": [
+        {
+          "subject": "features:payments",
+          "kind": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "sp-30",
+      "v1": "Build a website.",
+      "later": "I will provide photos and logo.",
+      "expect": [
+        {
+          "subject": "content-owner",
+          "kind": "changed"
+        }
+      ]
+    }
+  ]
+}

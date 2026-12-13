@@ -1,0 +1,61 @@
+{
+  "projectType": "video",
+  "decisions": [
+    {
+      "id": "length",
+      "label": "Target video length",
+      "priority": "Blocking",
+      "coveredByTopics": ["video-length"],
+      "cues": [],
+      "reason": "Video length drives editing time, pacing and script size.",
+      "question": "Roughly how long should the finished video be?"
+    },
+    {
+      "id": "format-platform",
+      "label": "Format and target platform",
+      "priority": "Blocking",
+      "coveredByTopics": ["format-platform"],
+      "cues": [
+        { "id": "cue-video-platform", "pattern": "\\b(?:youtube|instagram|tiktok|reels|shorts|vertical|horizontal|16:9|9:16|square)\\b", "label": "Confirmed", "value": "platform" }
+      ],
+      "reason": "Aspect ratio and pacing differ between YouTube, Reels and TikTok.",
+      "question": "Where will you publish the video, and should it be vertical or widescreen?"
+    },
+    {
+      "id": "footage-script",
+      "label": "Who supplies footage and script",
+      "priority": "Blocking",
+      "coveredByTopics": ["footage-script", "content-owner"],
+      "cues": [],
+      "reason": "Filming or writing a script from scratch is separate from editing.",
+      "question": "Will you supply the footage and script, or do we need to create them?"
+    },
+    {
+      "id": "deadline",
+      "label": "Delivery date",
+      "priority": "Blocking",
+      "coveredByTopics": ["deadline"],
+      "cues": [],
+      "reason": "Rendering and feedback rounds need a clear delivery target.",
+      "question": "When do you need the final video ready?"
+    },
+    {
+      "id": "music-voiceover",
+      "label": "Music, voice-over and captions",
+      "priority": "Important",
+      "coveredByTopics": ["music-voiceover"],
+      "cues": [],
+      "reason": "Licensed music and voice-over affect budget and turnaround.",
+      "question": "Do you need background music, a voice-over or subtitles included?"
+    },
+    {
+      "id": "revisions",
+      "label": "Revision rounds",
+      "priority": "Important",
+      "coveredByTopics": ["revisions"],
+      "cues": [],
+      "reason": "Knowing how many edit rounds are expected prevents scope creep.",
+      "question": "How many rounds of edit changes should we plan for?"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "projectType": "general",
+  "decisions": [
+    {
+      "id": "scope",
+      "label": "Project scope and goals",
+      "priority": "Blocking",
+      "coveredByTopics": ["scope", "features"],
+      "cues": [],
+      "reason": "The main goal and boundaries of the work are not yet clear.",
+      "question": "What is the main goal of this project, and what must be included in version one?"
+    },
+    {
+      "id": "deliverables",
+      "label": "Exact deliverables",
+      "priority": "Blocking",
+      "coveredByTopics": ["deliverable"],
+      "cues": [],
+      "reason": "It is not yet clear what finished item should be handed over.",
+      "question": "What exact finished items or files do you expect at the end?"
+    },
+    {
+      "id": "deadline",
+      "label": "Target deadline",
+      "priority": "Blocking",
+      "coveredByTopics": ["deadline"],
+      "cues": [],
+      "reason": "Without a target date, it is hard to plan capacity.",
+      "question": "What date would you like this completed by, and is that date fixed?"
+    },
+    {
+      "id": "who-provides",
+      "label": "Who provides materials",
+      "priority": "Important",
+      "coveredByTopics": ["content-owner", "responsibility"],
+      "cues": [],
+      "reason": "Knowing who supplies text, files or assets avoids delays.",
+      "question": "Which materials or content will you provide, and what should we create?"
+    },
+    {
+      "id": "revisions",
+      "label": "Revision rounds",
+      "priority": "Important",
+      "coveredByTopics": ["revisions"],
+      "cues": [],
+      "reason": "Agreeing on change rounds prevents misunderstandings later.",
+      "question": "How many rounds of changes should we plan for?"
+    },
+    {
+      "id": "approval",
+      "label": "Final approval",
+      "priority": "Important",
+      "coveredByTopics": ["done-approval", "approval"],
+      "cues": [
+        { "id": "cue-general-approval", "pattern": "\\b(?:approve|approval|sign-off|sign off|acceptance)\\b", "label": "Confirmed", "value": "stated" }
+      ],
+      "reason": "It helps to know who signs off when the work is done.",
+      "question": "Who gives the final sign-off before launch or handover?"
+    },
+    {
+      "id": "budget",
+      "label": "Budget range",
+      "priority": "Important",
+      "coveredByTopics": ["budget"],
+      "cues": [],
+      "reason": "A budget range helps match the proposal to what is realistic.",
+      "question": "Do you have a budget range in mind for this work?"
+    }
+  ]
+}
