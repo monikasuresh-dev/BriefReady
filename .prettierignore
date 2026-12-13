@@ -1,0 +1,8 @@
+dist
+node_modules
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+# Markdown is hand-written; AGENTS.md must stay exactly as the plan wrote it.
+*.md
