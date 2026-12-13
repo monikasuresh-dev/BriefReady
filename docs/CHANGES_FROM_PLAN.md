@@ -1,0 +1,7 @@
+# Changes From the Round 1 Plan
+
+1. **All six project-type checklists delivered in Round 2 (ahead of baseline):** Round 1 committed to Website and App in Round 2 and the remaining types in Round 3. Storing checklists declaratively in `src/rules/checklists/*.json` let us deliver and test all six (`website`, `app`, `branding`, `video`, `writing`, `general`) in Round 2.
+2. **Web Worker for long tenders:** Added `src/worker/analyze.worker.ts` for requests above 8,000 characters (up to 50,000 characters) so long tenders never freeze the UI.
+3. **Self-hosted variable fonts under strict CSP:** Bundled `@fontsource-variable` fonts locally so production builds enforce `default-src 'self'` with zero external requests.
+4. **Early working prototypes of the three Round 3 tracks:** Source tracking (`SourceId`), the MV3 side-panel extension (`extension/`), the `#c=` / `BR1.` Client Clarification Link + 648-combination Visual Style Chooser (`src/link/`, `src/ui/client/`), and Scope Guard (`src/engine/scope/`) are already wired onto the shared engine so Round 3 focuses on live usability testing and polish.
+5. **External interviews & timed usability sessions moved to Round 3:** During the 3-day Round 2 build window we prioritised building and verifying the 40-request seeded regression corpus and 20-request unseen set; formal external freelancer sessions and 3–5 client role-play trials are scheduled for Round 3 (`docs/USABILITY.md`).

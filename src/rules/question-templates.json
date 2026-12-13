@@ -1,0 +1,28 @@
+{
+  "simpleComplex": {
+    "id": "conflict-simple-complex",
+    "scopePatterns": ["simple", "basic", "small", "minimal", "lightweight"],
+    "minComplexFeatures": 3,
+    "priority": "Blocking",
+    "reason": "You asked for something simple alongside several complex features.",
+    "question": "You asked for something simple and also for several features. Which ones matter most for the first version?"
+  },
+  "excludeInclude": {
+    "id": "conflict-exclude-include",
+    "priority": "Blocking",
+    "reason": "The request both asks for “{include}” and excludes it with “{exclude}”.",
+    "question": "You mentioned “{include}” and also “{exclude}”. Should we include it or leave it out?"
+  },
+  "conflictingValues": {
+    "id": "conflict-values",
+    "priority": "Blocking",
+    "reason": "Two different values are given for {topic}: “{first}” and “{second}”.",
+    "question": "You gave two different details for {topic} (“{first}” and “{second}”). Which one should we use?"
+  },
+  "fallback": {
+    "id": "fallback-unclear",
+    "priority": "Important",
+    "reason": "This point needs clarification before starting.",
+    "question": "Could you clarify what you need here?"
+  }
+}
