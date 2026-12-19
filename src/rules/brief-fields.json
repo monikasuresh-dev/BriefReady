@@ -6,6 +6,7 @@
     { "key": "style", "label": "Visual style", "topics": ["style"], "join": ", " },
     { "key": "content-owner", "label": "Content and assets", "topics": ["content-owner"], "join": ", " },
     { "key": "deadline", "label": "Deadline", "topics": ["deadline"], "join": ", " },
+    { "key": "budget", "label": "Budget", "topics": ["budget"], "join": ", " },
     { "key": "platform-hosting", "label": "Platform and hosting", "topics": ["platform-hosting", "domain-hosting"], "join": ", " },
     { "key": "exclusions", "label": "Explicit exclusions", "topics": ["features"], "join": ", ", "polarity": "exclude", "emptyValue": "None stated" }
   ],
@@ -22,6 +23,7 @@
     { "key": "items", "label": "Concepts and items", "topics": ["items", "deliverables-formats"], "join": ", " },
     { "key": "style", "label": "Style direction", "topics": ["style"], "join": ", " },
     { "key": "deadline", "label": "Deadline", "topics": ["deadline"], "join": ", " },
+    { "key": "budget", "label": "Budget", "topics": ["budget"], "join": ", " },
     { "key": "revisions", "label": "Revisions", "topics": ["revisions"], "join": ", " },
     { "key": "exclusions", "label": "Explicit exclusions", "topics": ["features"], "join": ", ", "polarity": "exclude", "emptyValue": "None stated" }
   ],
@@ -31,6 +33,7 @@
     { "key": "footage-script", "label": "Footage and script", "topics": ["footage-script", "content-owner"], "join": ", " },
     { "key": "music-voiceover", "label": "Music and voice-over", "topics": ["music-voiceover"], "join": ", " },
     { "key": "deadline", "label": "Deadline", "topics": ["deadline"], "join": ", " },
+    { "key": "budget", "label": "Budget", "topics": ["budget"], "join": ", " },
     { "key": "revisions", "label": "Revisions", "topics": ["revisions"], "join": ", " },
     { "key": "exclusions", "label": "Explicit exclusions", "topics": ["features"], "join": ", ", "polarity": "exclude", "emptyValue": "None stated" }
   ],
@@ -39,6 +42,7 @@
     { "key": "word-count", "label": "Word count", "topics": ["word-count"], "join": ", " },
     { "key": "tone", "label": "Tone and style", "topics": ["tone", "style"], "join": ", " },
     { "key": "deadline", "label": "Deadline", "topics": ["deadline"], "join": ", " },
+    { "key": "budget", "label": "Budget", "topics": ["budget"], "join": ", " },
     { "key": "revisions", "label": "Revisions", "topics": ["revisions"], "join": ", " },
     { "key": "exclusions", "label": "Explicit exclusions", "topics": ["features"], "join": ", ", "polarity": "exclude", "emptyValue": "None stated" }
   ],

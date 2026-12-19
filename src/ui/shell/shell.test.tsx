@@ -1,4 +1,4 @@
-import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import App from '../../App';
@@ -95,6 +95,28 @@ describe('AppShell via App', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'New chat' }));
     expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1 }));
+  });
+
+  it('lets a project be renamed and keeps the chosen name after its request changes', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /A bakery website/i }));
+    await screen.findByRole('heading', { name: 'Request review' });
+
+    fireEvent.click(screen.getByRole('button', { name: /Rename project/ }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Project name' }), {
+      target: { value: 'Studio refresh' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save project name' }));
+    expect(screen.getByRole('button', { name: 'Rename project Studio refresh' })).toBeDefined();
+
+    fireEvent.change(screen.getByLabelText(/Client project request/i), {
+      target: { value: 'Build a 3-page website.' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Review request/i }));
+    await waitFor(() => {
+      expect((screen.getByLabelText('Pages') as HTMLTextAreaElement).value).toBe('3 pages');
+    });
+    expect(screen.getByRole('button', { name: 'Rename project Studio refresh' })).toBeDefined();
   });
 
   it.each(['pale', 'dark'] as const)('has no axe violations in the %s tone', async (tone) => {

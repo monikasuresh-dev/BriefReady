@@ -14,6 +14,7 @@
 | Conflict & negation checks | Done | `src/engine/matchers/negations.ts`, `conflicts.ts` |
 | Optional autosave with Clear all data | Done | `src/store/autosave.ts`, `src/ui/draft/DraftPane.tsx` |
 | Quote-verification guard & determinism | Done | `src/engine/guard.ts`, `tests/invariants/invariants.test.ts` |
-| Client clarification link + style chooser + reply import (Round 3) | Done | `src/link/`, `src/ui/client/`, `src/engine/reply/merge.ts` |
+| Client clarification link + mandatory reply-code copy before returning to import + reply import (Round 3) | Done | `src/link/`, `src/ui/client/ClientApp.tsx`, `src/ui/link/ClientLinkPane.tsx`, `src/engine/reply/merge.ts` |
 | Scope-change guard + contradiction detector (Round 3) | Done | `src/engine/scope/`, `src/ui/guard/` |
+| Rename projects and keep chosen names through autosave | Done | `src/ui/shell/Sidebar.tsx`, `src/App.tsx`, `src/store/autosave.ts` |
 | Manifest V3 browser extension side panel (Round 3) | Done | `extension/` |

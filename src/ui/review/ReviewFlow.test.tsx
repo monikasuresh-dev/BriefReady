@@ -18,6 +18,8 @@ describe('Main review & draft UI flow', () => {
     // Click bakery sample -> opens Review screen
     fireEvent.click(screen.getByRole('button', { name: /A bakery website/i }));
     expect(screen.getByRole('heading', { name: 'Request review' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'Get the missing details from your client' })).toBeDefined();
+    expect(screen.getByRole('button', { name: /Create client link/i })).toBeDefined();
 
     // Edit Pages field -> flips to Edited by you, then Reset restores
     const pagesField = screen.getByLabelText('Pages') as HTMLInputElement;
@@ -30,5 +32,8 @@ describe('Main review & draft UI flow', () => {
 
     // Axe check on full Review + Draft two-pane screen
     expect((await axe(container)).violations).toEqual([]);
+
+    fireEvent.click(screen.getByRole('button', { name: /Create client link/i }));
+    expect(screen.getByRole('heading', { name: 'Client clarification link' })).toBeDefined();
   });
 });

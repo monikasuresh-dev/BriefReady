@@ -8,5 +8,6 @@ export { segment } from './segment';
 export type { Segment, SegmentKind } from './segment';
 export { languageNotices } from './language';
 export { detectProjectType } from './projectType';
-export { toMarkdown, toPlainText, questionsToText } from './generate/markdown';
+export { toMarkdown, toPlainText, questionsToText, markdownInline, oneLine } from './generate/markdown';
+export type { ExportExtras } from './generate/markdown';
 export * from './types';

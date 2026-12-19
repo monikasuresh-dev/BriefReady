@@ -37,18 +37,18 @@ export const DEFAULT_STYLE_CHOICE: StyleChoice = {
 
 export const STYLE_CATALOGUE = {
   hero: [
-    { id: 'carousel', label: 'Carousel' },
-    { id: 'single-image', label: 'Single image' },
-    { id: 'text-only', label: 'Text only' },
+    { id: 'carousel', label: 'Sliding highlights' },
+    { id: 'single-image', label: 'One main picture' },
+    { id: 'text-only', label: 'Words first' },
   ],
   layout: [
-    { id: 'card-grid', label: 'Card grid' },
-    { id: 'list', label: 'Clean list' },
-    { id: 'alternating', label: 'Alternating sections' },
+    { id: 'card-grid', label: 'Side-by-side boxes' },
+    { id: 'list', label: 'Simple top-to-bottom list' },
+    { id: 'alternating', label: 'Photo & story rows' },
   ],
   nav: [
-    { id: 'top-bar', label: 'Top bar' },
-    { id: 'side-menu', label: 'Side menu' },
+    { id: 'top-bar', label: 'Menu across the top' },
+    { id: 'side-menu', label: 'Menu on the left' },
   ],
   palette: [
     { id: 'warm-sand', label: 'Warm Sand', bg: '#f4e7d4', accent: '#e4c194', ink: '#1a140f' },
@@ -57,14 +57,14 @@ export const STYLE_CATALOGUE = {
     { id: 'dark-espresso', label: 'Dark Espresso', bg: '#1b1510', accent: '#e4c194', ink: '#f6ead9' },
   ],
   font: [
-    { id: 'editorial-serif', label: 'Fraunces' },
-    { id: 'clean-sans', label: 'DM Sans' },
-    { id: 'technical-mono', label: 'JetBrains Mono' },
+    { id: 'editorial-serif', label: 'Classic & warm' },
+    { id: 'clean-sans', label: 'Clean & modern' },
+    { id: 'technical-mono', label: 'Crisp & structured' },
   ],
   motion: [
-    { id: 'none', label: 'None' },
-    { id: 'subtle', label: 'Subtle' },
-    { id: 'lively', label: 'Lively' },
+    { id: 'none', label: 'Still' },
+    { id: 'subtle', label: 'Gentle fade' },
+    { id: 'lively', label: 'Playful movement' },
   ],
 } as const;
 

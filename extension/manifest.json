@@ -4,7 +4,11 @@
   "version": "1.0.0",
   "description": "Review a client project request on the current tab without sending any text to a server.",
   "minimum_chrome_version": "116",
-  "permissions": ["activeTab", "scripting", "sidePanel"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel"
+  ],
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",
@@ -26,6 +30,6 @@
     "type": "module"
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'"
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
   }
 }

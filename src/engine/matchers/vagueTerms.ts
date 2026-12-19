@@ -44,7 +44,11 @@ const CATEGORY_BY_TOPIC: Record<string, Finding['category']> = {
 
 export const vagueTerms: Matcher = ({ text, folded, prior }: MatchContext): Finding[] => {
   const findings: Finding[] = [];
+  const hasNumericBudget = prior.some(
+    (f) => f.topic === 'budget' && f.ruleId !== 'quantity:budget:vague',
+  );
   for (const entry of ENTRIES) {
+    if (entry.topic === 'budget' && hasNumericBudget) continue;
     for (const span of findAll(entry.pattern, folded)) {
       if (overlapsAny(span.start, span.end, prior)) continue;
       findings.push(

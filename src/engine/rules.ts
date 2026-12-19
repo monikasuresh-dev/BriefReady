@@ -35,11 +35,19 @@ export function compilePattern(source: string, where: string): RegExp {
   }
 }
 
-/** All non-empty matches, in order. matchAll clones the regex, so no lastIndex is shared between calls. */
+/**
+ * The most matches one pattern may return for one text. Real requests have a handful; this stops
+ * a pasted price list or a repeated token from making later steps (which compare every match with
+ * every earlier one) take quadratic time. It is a count, not a clock, so results stay deterministic (I3).
+ */
+export const MAX_MATCHES_PER_PATTERN = 2_000;
+
+/** Non-empty matches, in order, up to MAX_MATCHES_PER_PATTERN. matchAll clones the regex, so no lastIndex is shared between calls. */
 export function findAll(pattern: RegExp, text: string): Span[] {
   const spans: Span[] = [];
   for (const match of text.matchAll(pattern)) {
     if (match[0].length > 0) spans.push({ start: match.index, end: match.index + match[0].length });
+    if (spans.length >= MAX_MATCHES_PER_PATTERN) break;
   }
   return spans;
 }

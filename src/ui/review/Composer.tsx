@@ -1,6 +1,6 @@
 import { ArrowRight, Eraser } from 'lucide-react';
 import { useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, RefObject } from 'react';
 import { DEFAULT_MAX_LENGTH } from '../../engine';
 import { copy } from '../copy';
 import { Button, LiveRegion, TextArea } from '../primitives';
@@ -10,6 +10,7 @@ export interface ComposerProps {
   onChange: (value: string) => void;
   onSubmit: (value: string) => void;
   compact?: boolean;
+  textareaRef?: RefObject<HTMLTextAreaElement | null>;
 }
 
 function wordCount(text: string): number {
@@ -17,7 +18,7 @@ function wordCount(text: string): number {
   return trimmed ? trimmed.split(/\s+/).length : 0;
 }
 
-export function Composer({ value, onChange, onSubmit, compact = false }: ComposerProps) {
+export function Composer({ value, onChange, onSubmit, compact = false, textareaRef }: ComposerProps) {
   const [shortNotice, setShortNotice] = useState('');
   const trimmed = value.trim();
   const words = wordCount(value);
@@ -42,13 +43,19 @@ export function Composer({ value, onChange, onSubmit, compact = false }: Compose
   }
 
   return (
-    <div className="mt-6 rounded-2xl border border-(color:--border-subtle) bg-(--bg-surface) p-4 shadow-xs sm:p-5">
+    <div
+      className={`${
+        compact ? 'mt-2 p-3.5 sm:p-4' : 'mt-6 p-4 sm:p-5'
+      } rounded-2xl border border-(color:--border-subtle) bg-(--bg-surface) shadow-xs`}
+    >
       <TextArea
+        textareaRef={textareaRef}
+        compact={compact}
         label={copy.composerLabel}
-        hint={copy.composerHint}
+        hint={compact ? 'Edit directly here or press Ctrl+Enter (Cmd+Enter) to re-run review.' : copy.composerHint}
         placeholder={copy.composerPlaceholder}
         value={value}
-        rows={compact ? 3 : 5}
+        rows={compact ? 2 : 5}
         maxLength={DEFAULT_MAX_LENGTH}
         error={shortNotice || undefined}
         onKeyDown={onKeyDown}

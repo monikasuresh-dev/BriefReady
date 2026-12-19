@@ -31,6 +31,9 @@ function loadEntries(raw: unknown): Entry[] {
 }
 
 const ENTRIES = loadEntries(deliverablesData);
+const ENTRY_BY_ID = new Map(ENTRIES.map((e) => [e.id, e]));
+const ANDROID_THEN_IOS_RE = /(?<![\p{L}\p{N}])(android)(?=\s+(?:and|&|\/)\s+(?:ios|iphone)\s+apps?(?![\p{L}\p{N}]))/giu;
+const IOS_THEN_ANDROID_RE = /(?<![\p{L}\p{N}])(ios|iphone)(?=\s+(?:and|&|\/)\s+android\s+apps?(?![\p{L}\p{N}]))/giu;
 const ROOT = asRecord(deliverablesData, 'deliverables.json');
 const CONFLICT = asRecord(ROOT.conflict, 'deliverables.json conflict');
 const NONE_FOUND = asRecord(ROOT.noneFound, 'deliverables.json noneFound');
@@ -45,6 +48,22 @@ export const deliverables: Matcher = ({ text, folded, segments }: MatchContext):
   const matches: RawMatch[] = [];
   for (const entry of ENTRIES) {
     for (const span of findAll(entry.pattern, folded)) matches.push({ entry, start: span.start, end: span.end });
+  }
+  const androidEntry = ENTRY_BY_ID.get('android-app');
+  if (androidEntry) {
+    for (const span of findAll(ANDROID_THEN_IOS_RE, folded)) {
+      if (!matches.some((m) => m.start < span.end && span.start < m.end)) {
+        matches.push({ entry: androidEntry, start: span.start, end: span.end });
+      }
+    }
+  }
+  const iosEntry = ENTRY_BY_ID.get('ios-app');
+  if (iosEntry) {
+    for (const span of findAll(IOS_THEN_ANDROID_RE, folded)) {
+      if (!matches.some((m) => m.start < span.end && span.start < m.end)) {
+        matches.push({ entry: iosEntry, start: span.start, end: span.end });
+      }
+    }
   }
   matches.sort((a, b) => a.start - b.start);
 

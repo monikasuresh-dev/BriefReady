@@ -8,7 +8,7 @@
 
 ---
 
-## 1. Links (Fill before submitting)
+## 1. Links 
 
 - **Live Application Link:** `https://monikasuresh-dev.github.io/BriefReady/` *(deployed automatically via `.github/workflows/deploy.yml` on push to `main`)*
 - **Source Repository:** `https://github.com/monikasuresh-dev/BriefReady` *(if private, grant read access to the judge accounts listed on the event portal under Settings → Collaborators)*

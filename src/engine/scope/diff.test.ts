@@ -25,10 +25,14 @@ describe('Phase 17: scope guard engine and contradiction detector', () => {
 
       // Both quotes verified against their own source text
       for (const item of cs.items) {
-        expect(pair.later.slice(item.later.evidence.start, item.later.evidence.end)).toBe(item.later.evidence.quote);
+        expect(pair.later.slice(item.later.evidence.start, item.later.evidence.end)).toBe(
+          item.later.evidence.quote,
+        );
         if (item.locked) {
           const src = locked.sources[item.locked.evidence.source] ?? '';
-          expect(src.slice(item.locked.evidence.start, item.locked.evidence.end)).toBe(item.locked.evidence.quote);
+          expect(src.slice(item.locked.evidence.start, item.locked.evidence.end)).toBe(
+            item.locked.evidence.quote,
+          );
         }
       }
 
@@ -58,6 +62,47 @@ describe('Phase 17: scope guard engine and contradiction detector', () => {
     const note = changeNote(cs, Object.fromEntries(cs.items.map((i) => [i.id, 'accept' as const])));
     expect(note).toContain('# Scope Change Note');
     expect(note).toContain('3 pages');
+  });
+
+  it.each(['Actually, change it to 15 page.', 'Actually, change it to 15 pages.'])(
+    'compares a singular or plural later page count against the locked count',
+    (laterMessage) => {
+      const base = analyze('Build a website with 3 page.');
+      const v1 = lockVersion(base, {}, { id: 'PAGECOUNT', lockedAt: '2026-12-17T00:00:00Z' });
+      const changes = compareToVersion(v1, laterMessage, 1);
+      const pageChange = changes.items.find((item) => item.subject === 'pages');
+
+      expect(v1.subjects.find((subject) => subject.subject === 'pages')?.value).toEqual({
+        type: 'number',
+        value: 3,
+      });
+      expect(pageChange?.kind).toBe('conflict');
+      expect(pageChange?.summary).toContain('3 page');
+      expect(pageChange?.summary).toContain('15 page');
+    },
+  );
+
+  it('uses the accepted page count as the next Scope Guard baseline', () => {
+    const v1 = lockVersion(
+      analyze('Build a website with 3 page.'),
+      {},
+      {
+        id: 'NEXT-PAGECOUNT',
+        lockedAt: '2026-12-17T00:00:00Z',
+      },
+    );
+    const firstChange = compareToVersion(v1, 'Actually, change it to 15 page.', 1);
+    const pageChange = firstChange.items.find((item) => item.subject === 'pages');
+    expect(pageChange).toBeDefined();
+    if (!pageChange) return;
+
+    const v2 = acceptChanges(v1, [pageChange], firstChange.laterMessage, 'later:1', '2026-12-17T01:00:00Z');
+    const nextChange = compareToVersion(v2, 'Now make it 8 page.', 2);
+    const nextPageChange = nextChange.items.find((item) => item.subject === 'pages');
+
+    expect(nextPageChange?.kind).toBe('conflict');
+    expect(nextPageChange?.summary).toContain('15 page');
+    expect(nextPageChange?.summary).toContain('8 page');
   });
 
   it('fast-check: compareToVersion never throws on random later messages', () => {

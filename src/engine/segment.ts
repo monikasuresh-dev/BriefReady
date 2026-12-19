@@ -19,6 +19,9 @@ function loadList(raw: unknown, key: string): Set<string> {
 const ABBREVIATIONS = loadList(abbreviationData, 'abbreviations');
 const MAY_END_SENTENCE = loadList(abbreviationData, 'mayEndSentence');
 
+// Longest entry in abbreviations.json is 7 characters; leave room for an opening quote or bracket.
+const MAX_ABBREVIATION_LENGTH = 12;
+
 const SEMICOLON = 59;
 const DOT = 46;
 
@@ -58,7 +61,9 @@ function bulletMarkerEnd(text: string, a: number, b: number): number {
 // True when the full stop at `dot` ends an abbreviation such as "e.g." or "vs." rather than a sentence.
 function endsAbbreviation(text: string, dot: number, after: number, limit: number): boolean {
   let s = dot;
-  while (s > 0 && !isSpaceCode(text.charCodeAt(s - 1))) s--;
+  while (s > 0 && dot - s < MAX_ABBREVIATION_LENGTH && !isSpaceCode(text.charCodeAt(s - 1))) s--;
+  // A longer run of characters with no space is not an abbreviation (and scanning it would be quadratic).
+  if (s > 0 && !isSpaceCode(text.charCodeAt(s - 1))) return false;
   let word = text.slice(s, dot + 1).toLowerCase();
   while (word.length > 0 && '("\'\u201c\u2018['.includes(word.charAt(0))) word = word.slice(1);
   if (!ABBREVIATIONS.has(word)) return false;

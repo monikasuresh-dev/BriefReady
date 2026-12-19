@@ -80,7 +80,7 @@ export default defineConfig([
 
   // Tooling files run in Node.
   {
-    files: ['*.config.{js,mjs,ts}', 'config/**/*.ts'],
+    files: ['*.config.{js,mjs,ts}', 'config/**/*.ts', 'scripts/**/*.mjs'],
     languageOptions: { globals: globals.node },
   },
 

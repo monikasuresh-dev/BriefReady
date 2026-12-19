@@ -15,13 +15,19 @@ Rule wording and data live in JSON under `src/rules`.
    sorted, never overlap, never start or end with whitespace, and cover every non-whitespace character.
 3. **Project type.** `projectType.ts` scores keywords from `project-types.json`. Each keyword counts at most 3 times;
    a total under 2 gives `general`; a tie goes to the type whose keyword appears first; an override wins.
-4. **Matchers** (`matchers/index.ts`, fixed order). None yet: Phases 3 and 4 add them.
+4. **Matchers** (`matchers/index.ts`, fixed order). Applies the configured deterministic
+   rules to identify Confirmed and Unclear findings using source evidence, rule definitions,
+   and the corresponding matching logic.
 5. **Resolve overlaps** (`resolve.ts`). Two findings with the same source and topic and overlapping spans are
    duplicates; Unclear beats Confirmed, then the longer span wins, then the smaller `ruleId`.
    Findings about different topics never compete, and Missing findings are untouched.
-6. **Missing decisions.** Phase 5.
-7. **Guard** (`guard.ts`). See below.
-8. **Generate** brief, checklist and questions. Phase 6.
+6. **Missing decisions.** Identifies important project decisions that are not explicitly
+   addressed in the input and generates Missing findings for the relevant project type.
+7. **Guard** (`guard.ts`). Applies the independent quote-verification process described
+   in the Quote Guard section before findings are used for brief and question generation.
+8. **Generate** brief, checklist and questions. Produces a structured project brief using
+   confirmed information, a checklist of unresolved decisions, and clarification questions
+   based on Unclear and Missing findings.
 
 ## Offsets and folding
 

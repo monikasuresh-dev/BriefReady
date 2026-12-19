@@ -2,13 +2,30 @@
 import { describe, expect, it } from 'vitest';
 import corpusData from '../../../tests/corpus/requests.json';
 import { analyze } from '../analyze';
-import { compareValues, parseAmount, parseDateLike, parseDuration, parseNumber } from './normalise';
+import {
+  compareValues,
+  hasRelativeTimeframe,
+  parseAmount,
+  parseDateLike,
+  parseDuration,
+  parseNumber,
+} from './normalise';
 import { extractSubjects } from './subjects';
 
 describe('Phase 13: subjects and normalisation', () => {
   const numCases: [string, number | undefined][] = [
-    ['5', 5], ['five', 5], ['5-page', 5], ['1,500', 1500], ['twenty', 20], ['single', 1],
-    ['10 pages', 10], ['three', 3], ['12', 12], ['one', 1], ['0', 0], ['not-a-number', undefined],
+    ['5', 5],
+    ['five', 5],
+    ['5-page', 5],
+    ['1,500', 1500],
+    ['twenty', 20],
+    ['single', 1],
+    ['10 pages', 10],
+    ['three', 3],
+    ['12', 12],
+    ['one', 1],
+    ['0', 0],
+    ['not-a-number', undefined],
   ];
   for (const [input, expected] of numCases) {
     it(`parseNumber("${input}") -> ${expected}`, () => {
@@ -35,7 +52,11 @@ describe('Phase 13: subjects and normalisation', () => {
   }
 
   const durCases: [string, number][] = [
-    ['2 minutes', 120], ['60-second', 60], ['1 hour', 3600], ['30 secs', 30], ['5 mins', 300],
+    ['2 minutes', 120],
+    ['60-second', 60],
+    ['1 hour', 3600],
+    ['30 secs', 30],
+    ['5 mins', 300],
   ];
   for (const [input, seconds] of durCases) {
     it(`parseDuration("${input}") -> ${seconds}s`, () => {
@@ -44,8 +65,12 @@ describe('Phase 13: subjects and normalisation', () => {
   }
 
   const amtCases: [string, string, number][] = [
-    ['$500', 'USD', 500], ['500 USD', 'USD', 500], ['₹5,000', 'INR', 5000],
-    ['5000 rupees', 'INR', 5000], ['€1200', 'EUR', 1200], ['£800', 'GBP', 800],
+    ['$500', 'USD', 500],
+    ['500 USD', 'USD', 500],
+    ['₹5,000', 'INR', 5000],
+    ['5000 rupees', 'INR', 5000],
+    ['€1200', 'EUR', 1200],
+    ['£800', 'GBP', 800],
   ];
   for (const [input, currency, amount] of amtCases) {
     it(`parseAmount("${input}") -> ${currency} ${amount}`, () => {
@@ -56,7 +81,9 @@ describe('Phase 13: subjects and normalisation', () => {
   it('compareValues covers all outcomes', () => {
     expect(compareValues({ type: 'number', value: 5 }, { type: 'number', value: 5 })).toBe('same');
     expect(compareValues({ type: 'number', value: 5 }, { type: 'number', value: 3 })).toBe('different');
-    expect(compareValues({ type: 'number', value: 5 }, { type: 'duration', seconds: 5 })).toBe('incomparable');
+    expect(compareValues({ type: 'number', value: 5 }, { type: 'duration', seconds: 5 })).toBe(
+      'incomparable',
+    );
 
     const d1 = parseDateLike('15 January')!;
     const d2 = parseDateLike('15th Jan 2027')!;
@@ -69,9 +96,25 @@ describe('Phase 13: subjects and normalisation', () => {
     expect(compareValues(d1, rel)).toBe('relative-vs-absolute');
     expect(compareValues(rel, rel2)).toBe('incomparable');
 
-    expect(compareValues({ type: 'amount', currency: 'USD', amount: 500 }, { type: 'amount', currency: 'INR', amount: 500 })).toBe('incomparable');
-    expect(compareValues({ type: 'boolean', value: true }, { type: 'boolean', value: false })).toBe('different');
+    expect(
+      compareValues(
+        { type: 'amount', currency: 'USD', amount: 500 },
+        { type: 'amount', currency: 'INR', amount: 500 },
+      ),
+    ).toBe('incomparable');
+    expect(compareValues({ type: 'boolean', value: true }, { type: 'boolean', value: false })).toBe(
+      'different',
+    );
     expect(compareValues({ type: 'enum', value: 'ios' }, { type: 'enum', value: 'ios' })).toBe('same');
+  });
+
+  it.each([
+    ['6 weeks', true],
+    ['next Friday', true],
+    ['15 page', false],
+    ['plain project notes', false],
+  ])('hasRelativeTimeframe("%s") -> %s', (input, expected) => {
+    expect(hasRelativeTimeframe(input)).toBe(expected);
   });
 
   it('analyze() accepts sourceId later:<n> and guard verifies against that message', () => {

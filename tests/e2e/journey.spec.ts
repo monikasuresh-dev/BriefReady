@@ -1,11 +1,15 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Phase 10: main journey', () => {
-  test('sample click -> review -> edit -> copy -> download markdown -> clean storage', async ({ page }) => {
+  test('sample click -> review -> edit -> copy -> download markdown -> clean storage', async ({
+    page,
+    baseURL,
+  }) => {
+    const expectedOrigin = new URL(baseURL ?? 'http://localhost:4173').origin;
     const thirdPartyRequests: string[] = [];
     page.on('request', (req) => {
       const url = new URL(req.url());
-      if (url.origin !== new URL(page.url() || 'http://localhost:4173').origin && url.protocol.startsWith('http')) {
+      if (url.origin !== expectedOrigin && url.protocol.startsWith('http')) {
         thirdPartyRequests.push(req.url());
       }
     });

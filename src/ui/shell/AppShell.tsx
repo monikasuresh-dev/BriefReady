@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { copy } from '../copy';
 import { IconButton } from '../primitives';
 import { Sidebar } from './Sidebar';
-import type { WorkspaceMode } from './Sidebar';
+import type { SidebarProjectSummary, WorkspaceMode } from './Sidebar';
 import type { Tone } from './useTone';
 
 export interface AppShellProps {
@@ -15,6 +15,11 @@ export interface AppShellProps {
   onModeChange?: (mode: WorkspaceMode) => void;
   showClientLink?: boolean;
   showScopeGuard?: boolean;
+  projects?: readonly SidebarProjectSummary[];
+  activeProjectId?: string;
+  onSelectProject?: (id: string) => void;
+  onRenameProject?: (id: string, title: string) => void;
+  onDeleteProject?: (id: string) => void;
   wide?: boolean;
   children: ReactNode;
 }
@@ -29,6 +34,11 @@ export function AppShell({
   onModeChange,
   showClientLink,
   showScopeGuard,
+  projects,
+  activeProjectId,
+  onSelectProject,
+  onRenameProject,
+  onDeleteProject,
   wide = false,
   children,
 }: AppShellProps) {
@@ -41,9 +51,14 @@ export function AppShell({
         onModeChange={onModeChange}
         showClientLink={showClientLink}
         showScopeGuard={showScopeGuard}
+        projects={projects}
+        activeProjectId={activeProjectId}
+        onSelectProject={onSelectProject}
+        onRenameProject={onRenameProject}
+        onDeleteProject={onDeleteProject}
       />
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex min-h-14 items-center justify-between gap-3 border-b border-(color:--border-subtle) bg-(--bg-surface)/60 px-4 backdrop-blur-xs md:px-8">
+        <header className="flex min-h-13 items-center justify-between gap-3 border-b border-(color:--border-subtle) bg-(--bg-surface)/60 px-4 backdrop-blur-xs md:px-7">
           <p className="font-mono text-[11px] tracking-[0.18em] text-(color:--ink-muted) uppercase">
             {modeName}
           </p>
@@ -55,9 +70,7 @@ export function AppShell({
           />
         </header>
         <main
-          className={`mx-auto w-full flex-1 px-4 py-8 md:px-8 md:py-12 ${
-            wide ? 'max-w-6xl' : 'max-w-4xl'
-          }`}
+          className={`mx-auto w-full flex-1 px-4 py-5 md:px-7 md:py-6 ${wide ? 'max-w-7xl' : 'max-w-4xl'}`}
         >
           {children}
         </main>

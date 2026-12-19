@@ -1,14 +1,17 @@
-# BriefReady Corpus Test Report
+# BriefReady Corpus & Automated Test Report
 
-Measured from `tests/corpus/requests.json` (`pnpm test:corpus`).
+Measured via `pnpm check` (**46 test files, 910 tests passing**, plus 26 browser end-to-end tests) and `tests/corpus/requests.json` (`pnpm test:corpus`).
 
 | Metric | Measured | Target |
 | --- | --- | --- |
-| Requests | 40 | >= 40 |
+| Full automated test suite (`pnpm check`) | **46 test files · 910 tests passing** (+ 26 Playwright tests) | Green CI |
+| Corpus requests (`tests/corpus/requests.json`) | 40 | >= 40 |
 | Vague-term recall | 100.0% (23/23) | >= 90% |
-| False Confirmed | 0 | 0 |
-| Quote accuracy | 100.0% (640/640) | 100% |
-| Key-decision coverage | 100.0% (6/6) | 100% |
+| False Confirmed / Invented facts | 0 (200 `fast-check` runs + 40 corpus) | 0 |
+| Quote accuracy | 100.0% (640/640, 0 guard failures) | 100% |
+| Key-decision coverage when absent | 100.0% (6/6 project types) | 100% |
+| Unseen 20-request check (`tests/invariants/unseen.test.ts`) | 0 guard failures, >= 90% recall | Honest check |
+| Accessibility (`vitest-axe`, pale & dark) | 0 serious/critical violations | 0 |
 | Notice mismatches | 0 | 0 |
 
 ## Per-request results

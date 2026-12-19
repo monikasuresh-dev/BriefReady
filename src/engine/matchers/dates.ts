@@ -51,6 +51,8 @@ const QUESTION = asString(ROOT.question, 'dates.json question');
 
 const CUE_BEFORE_TOKENS = 6;
 const CUE_AFTER_TOKENS = 4;
+// Only a few words either side are ever read, so never tokenise a whole (possibly huge) segment per match.
+const CUE_WINDOW_CHARS = 240;
 
 function isValidDayMonth(day: number, month: number, year?: number): boolean {
   if (month < 1 || month > 12 || day < 1) return false;
@@ -102,19 +104,21 @@ function checkCalendarAndYear(raw: string): 'ok' | 'invalid-calendar' | 'implaus
 }
 
 function hasCueNear(folded: string, span: Span, segStart: number, segEnd: number): boolean {
-  const beforeTokens = tokenize(folded.slice(segStart, span.start));
+  const windowStart = Math.max(segStart, span.start - CUE_WINDOW_CHARS);
+  const beforeTokens = tokenize(folded.slice(windowStart, span.start));
   const fromOffset =
     beforeTokens.length > CUE_BEFORE_TOKENS
-      ? segStart + (beforeTokens[beforeTokens.length - CUE_BEFORE_TOKENS]?.start ?? 0)
-      : segStart;
+      ? windowStart + (beforeTokens[beforeTokens.length - CUE_BEFORE_TOKENS]?.start ?? 0)
+      : windowStart;
   CUE_PATTERN.lastIndex = 0;
   if (CUE_PATTERN.test(folded.slice(fromOffset, span.start))) return true;
 
-  const afterTokens = tokenize(folded.slice(span.end, segEnd));
+  const windowEnd = Math.min(segEnd, span.end + CUE_WINDOW_CHARS);
+  const afterTokens = tokenize(folded.slice(span.end, windowEnd));
   const toOffset =
     afterTokens.length > CUE_AFTER_TOKENS
       ? span.end + (afterTokens[CUE_AFTER_TOKENS - 1]?.end ?? 0)
-      : segEnd;
+      : windowEnd;
   CUE_PATTERN.lastIndex = 0;
   return CUE_PATTERN.test(folded.slice(span.end, toOffset));
 }

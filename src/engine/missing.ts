@@ -4,7 +4,7 @@ import generalChecklist from '../rules/checklists/general.json';
 import videoChecklist from '../rules/checklists/video.json';
 import websiteChecklist from '../rules/checklists/website.json';
 import writingChecklist from '../rules/checklists/writing.json';
-import { asArray, asRecord, asString, makeFinding } from './matchers/common';
+import { asArray, asRecord, asString, makeFinding, overlapsAny } from './matchers/common';
 import { compilePattern, findAll } from './rules';
 import type { Finding, Label, Priority, ProjectType } from './types';
 
@@ -103,11 +103,14 @@ export function missingDecisions(
 ): Finding[] {
   const checklist = CHECKLISTS[projectType];
   const cueFindings: Finding[] = [];
+  const claimedSpans = findings.filter((f) => f.start >= 0);
 
   for (const decision of checklist) {
     if (isCovered(decision, findings)) continue;
     for (const cue of decision.cues) {
-      const spans = findAll(cue.pattern, folded);
+      const spans = findAll(cue.pattern, folded).filter(
+        (s) => !overlapsAny(s.start, s.end, claimedSpans) && !overlapsAny(s.start, s.end, cueFindings),
+      );
       const first = spans[0];
       if (!first) continue;
       cueFindings.push(

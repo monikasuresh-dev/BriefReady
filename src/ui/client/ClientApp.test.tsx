@@ -1,7 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { decodeReply, encodeCode } from '../../link/codec';
+import { computeQuestionHash } from '../../link/hash';
 import type { LinkPayload } from '../../link/payload';
 import { ClientApp, validateClientAnswer } from './ClientApp';
 
@@ -11,8 +12,20 @@ const SAMPLE_LINK: LinkPayload = {
   sv: 1,
   q: [
     { id: 'q1', t: 'date', topic: 'deadline', x: 'What date would you like this live by?' },
-    { id: 'q2', t: 'single', topic: 'content-owner', x: 'Who supplies the content?', o: ["I'll provide them", 'I need help'] },
-    { id: 'q3', t: 'multi', topic: 'pages', x: 'Which pages should the site have?', o: ['Home', 'About', 'Other'] },
+    {
+      id: 'q2',
+      t: 'single',
+      topic: 'content-owner',
+      x: 'Who supplies the content?',
+      o: ["I'll provide them", 'I need help'],
+    },
+    {
+      id: 'q3',
+      t: 'multi',
+      topic: 'pages',
+      x: 'Which pages should the site have?',
+      o: ['Home', 'About', 'Other'],
+    },
     { id: 'q4', t: 'text', topic: 'budget', x: 'Do you have a budget range in mind?' },
     { id: 'q5', t: 'style', topic: 'style', x: 'Which look feels right to you?' },
   ],
@@ -21,12 +34,57 @@ const SAMPLE_LINK: LinkPayload = {
 };
 
 describe('ClientApp: empty-input validation, UX flow, and accessibility', () => {
+  it('requires copying the reply code before returning to import it', async () => {
+    const onReturnToImportReply = vi.fn();
+    const singleQuestionLink = { ...SAMPLE_LINK, q: [SAMPLE_LINK.q[3]!] };
+    render(
+      <ClientApp
+        previewPayload={singleQuestionLink}
+        onExitPreview={onReturnToImportReply}
+        onReturnToImportReply={onReturnToImportReply}
+      />,
+    );
+
+    fireEvent.change(screen.getByLabelText(/Your answer/i), { target: { value: '$2,000' } });
+    fireEvent.click(screen.getByRole('button', { name: /Review my answers/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Confirm and get reply code/i }));
+
+    const copyButton = screen.getByRole('button', { name: 'Copy reply code' });
+    const downloadButton = screen.getByRole('button', { name: 'Download reply file' });
+    const backButton = screen.getByRole('button', { name: 'Back to import reply' });
+    const builderButton = screen.getByRole('button', { name: 'Back to link builder' });
+    expect(copyButton.compareDocumentPosition(backButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      downloadButton.compareDocumentPosition(backButton) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    fireEvent.click(builderButton);
+    expect(onReturnToImportReply).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert').textContent).toContain('Copy the reply code first');
+
+    fireEvent.click(backButton);
+    expect(onReturnToImportReply).not.toHaveBeenCalled();
+
+    vi.stubGlobal('navigator', {
+      clipboard: { writeText: vi.fn().mockResolvedValue(undefined) },
+    });
+    await act(async () => {
+      fireEvent.click(copyButton);
+    });
+    expect(screen.queryByRole('alert')).toBeNull();
+
+    fireEvent.click(backButton);
+    expect(onReturnToImportReply).toHaveBeenCalledOnce();
+  });
+
   it('validateClientAnswer rejects empty, past dates (e.g. 2007), invalid calendar days, whitespace-only, and blank-Other inputs', () => {
     expect(validateClientAnswer(SAMPLE_LINK.q[0]!, '', undefined, '2026-12-13').valid).toBe(false);
     expect(validateClientAnswer(SAMPLE_LINK.q[0]!, '2007-05-15', undefined, '2026-12-13')).toMatchObject({
       valid: false,
     });
-    expect(validateClientAnswer(SAMPLE_LINK.q[0]!, '2007-05-15', undefined, '2026-12-13').error).toContain('in the past');
+    expect(validateClientAnswer(SAMPLE_LINK.q[0]!, '2007-05-15', undefined, '2026-12-13').error).toContain(
+      'in the past',
+    );
     expect(validateClientAnswer(SAMPLE_LINK.q[0]!, '2027-02-31', undefined, '2026-12-13').valid).toBe(false);
     expect(validateClientAnswer(SAMPLE_LINK.q[0]!, '2099-01-01', undefined, '2026-12-13').valid).toBe(false);
     expect(validateClientAnswer(SAMPLE_LINK.q[0]!, '2027-02-15', undefined, '2026-12-13').valid).toBe(true);
@@ -38,8 +96,11 @@ describe('ClientApp: empty-input validation, UX flow, and accessibility', () => 
     expect(validateClientAnswer(SAMPLE_LINK.q[3]!, '$2,000', undefined).valid).toBe(true);
   });
 
-  it('blocks advancing on empty or past-year (2007) answers in UI and allows explicit Not sure yet skip', () => {
-    render(<ClientApp payloadCode={encodeCode(SAMPLE_LINK)} />);
+  it('blocks advancing on empty or past-year (2007) answers in UI and allows explicit Not sure yet skip', async () => {
+    // A link opened from the address bar must match the hash it carries, so sign it like the builder does.
+    const signed: LinkPayload = { ...SAMPLE_LINK, h: await computeQuestionHash(SAMPLE_LINK) };
+    render(<ClientApp payloadCode={encodeCode(signed)} />);
+    await screen.findByRole('heading', { name: /What date would you like this live by/i });
 
     // Q1 (date): clicking Save & next without picking a date keeps us on Q1 and shows error
     fireEvent.click(screen.getByRole('button', { name: /Save & next/i }));
@@ -103,19 +164,26 @@ describe('ClientApp: empty-input validation, UX flow, and accessibility', () => 
     };
     render(<ClientApp previewPayload={shortLink} />);
     fireEvent.click(screen.getByRole('button', { name: /Not sure yet/i }));
-    const confirmBtn = screen.getByRole('button', { name: /Confirm and get reply code/i }) as HTMLButtonElement;
+    const confirmBtn = screen.getByRole('button', {
+      name: /Confirm and get reply code/i,
+    }) as HTMLButtonElement;
     expect(confirmBtn.disabled).toBe(true);
   });
 
-  it('has zero axe accessibility violations on stepper and style chooser, and moves carousel slides interactively', async () => {
+  it('has zero axe accessibility violations on stepper and style chooser, plain non-technical labels, and moves sliding highlights interactively', async () => {
     const styleOnly: LinkPayload = {
       ...SAMPLE_LINK,
       q: [SAMPLE_LINK.q[4]!],
     };
     const { container } = render(<ClientApp previewPayload={styleOnly} />);
 
-    // Select Carousel hero and test slide navigation + axe check
-    fireEvent.click(screen.getByRole('button', { name: /Carousel/i }));
+    // Plain-language check (#22): no technical jargon like Fraunces or JetBrains Mono
+    expect(screen.queryByText('Fraunces')).toBeNull();
+    expect(screen.queryByText('JetBrains Mono')).toBeNull();
+
+    // Select Sliding highlights hero + Online Store category and test slide navigation + axe check
+    fireEvent.click(screen.getByRole('button', { name: /Online Store/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Sliding highlights/i }));
     expect(screen.getByText(/Slide 1 of 3/i)).toBeDefined();
 
     fireEvent.click(screen.getByRole('button', { name: /Next preview slide/i }));
@@ -125,5 +193,16 @@ describe('ClientApp: empty-input validation, UX flow, and accessibility', () => 
     expect(screen.getByText(/Slide 3 of 3/i)).toBeDefined();
 
     expect((await axe(container)).violations).toEqual([]);
+  });
+
+  it('supports going Back after jumping steps or clicking Edit from Summary (#11)', () => {
+    render(<ClientApp previewPayload={SAMPLE_LINK} />);
+
+    // Jump straight to Question 4 via step pill, then click Back -> returns to Question 1
+    fireEvent.click(screen.getByRole('button', { name: /4\. Budget/i }));
+    expect(screen.getByRole('heading', { name: /Do you have a budget range in mind/i })).toBeDefined();
+
+    fireEvent.click(screen.getByRole('button', { name: /^Back$/i }));
+    expect(screen.getByRole('heading', { name: /What date would you like this live by/i })).toBeDefined();
   });
 });

@@ -5,6 +5,11 @@ import type { WorkerRequest, WorkerResponse } from '../worker/analyze.worker';
 
 export const SYNC_THRESHOLD = 8_000;
 
+/** A review that has not finished by now is stopped, so a strange paste can never leave the page waiting for ever. */
+export const ANALYSIS_TIMEOUT_MS = 15_000;
+export const ANALYSIS_TIMEOUT_MESSAGE =
+  'This request is taking too long to review. Try pasting only the parts that matter, or review it in smaller pieces.';
+
 export type AnalysisStatus = 'idle' | 'running' | 'done' | 'error';
 
 export interface UseAnalysisResult {
@@ -55,10 +60,21 @@ export function useAnalysis(request: string, typeOverride?: ProjectType): UseAna
 
     setAsyncState({ status: 'running', result: null, error: null });
     let worker: Worker | null = null;
+    let watchdog: number | null = null;
+    const stopWatchdog = (): void => {
+      if (watchdog !== null) window.clearTimeout(watchdog);
+      watchdog = null;
+    };
     try {
       worker = new Worker(new URL('../worker/analyze.worker.ts', import.meta.url), { type: 'module' });
+      watchdog = window.setTimeout(() => {
+        if (runIdRef.current !== runId) return;
+        worker?.terminate();
+        setAsyncState({ status: 'error', result: null, error: ANALYSIS_TIMEOUT_MESSAGE });
+      }, ANALYSIS_TIMEOUT_MS);
       worker.addEventListener('message', (event: MessageEvent<WorkerResponse>) => {
         if (event.data.id !== runId || runIdRef.current !== runId) return;
+        stopWatchdog();
         if ('error' in event.data) {
           setAsyncState({ status: 'error', result: null, error: event.data.error });
         } else {
@@ -68,6 +84,7 @@ export function useAnalysis(request: string, typeOverride?: ProjectType): UseAna
       });
       worker.addEventListener('error', () => {
         if (runIdRef.current !== runId) return;
+        stopWatchdog();
         try {
           const result = analyze(request, { projectType: typeOverride });
           setAsyncState({ status: 'done', result, error: null });
@@ -98,6 +115,7 @@ export function useAnalysis(request: string, typeOverride?: ProjectType): UseAna
     }
 
     return () => {
+      stopWatchdog();
       worker?.terminate();
     };
   }, [request, typeOverride, isAsync]);

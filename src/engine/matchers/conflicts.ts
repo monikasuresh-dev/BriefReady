@@ -64,16 +64,23 @@ function subjectKey(f: Finding): string | undefined {
   return f.topic;
 }
 
+const RUSH_DEADLINE_RE = /\b(?:1|2|3|one|two|three)[\s-]?(?:days?|d)\b|\b(?:24|48|72)[\s-]?hours?\b/iu;
+
 export const conflicts: Matcher = ({ text, folded, prior }: MatchContext): Finding[] => {
   const confirmed = effectiveConfirmed(prior);
   const out: Finding[] = [];
 
-  // (a) Simple/basic/small/minimal/lightweight alongside 3+ complex features.
+  // (a) Simple/basic/small/minimal/one-page alongside 3+ complex features (or 2+ complex features + multiple deliverables).
   const complexFeatures = confirmed.filter(
     (f) => f.topic === 'features' && f.polarity === 'include' && isComplexFeature(f.value),
   );
-  if (complexFeatures.length >= MIN_COMPLEX) {
-    const related = complexFeatures.slice(0, 3).map(toEvidence);
+  const distinctDeliverables = confirmed.filter(
+    (f) => f.topic === 'deliverable' && f.polarity === 'include',
+  );
+  const heavyScopeScore = complexFeatures.length + Math.max(0, distinctDeliverables.length - 1);
+  if (heavyScopeScore >= MIN_COMPLEX) {
+    const relatedPool = [...complexFeatures, ...distinctDeliverables.slice(1)];
+    const related = relatedPool.slice(0, MIN_COMPLEX).map(toEvidence);
     for (const span of findAll(SCOPE_PATTERN, folded)) {
       out.push(
         makeFinding({
@@ -87,6 +94,28 @@ export const conflicts: Matcher = ({ text, folded, prior }: MatchContext): Findi
           start: span.start,
           end: span.end,
           quote: text.slice(span.start, span.end),
+          related,
+        }),
+      );
+    }
+
+    // Also flag unrealistic 1-3 day rush deadlines paired with heavy multi-feature / multi-app scope.
+    const rushDeadlines = confirmed.filter(
+      (f) => f.topic === 'deadline' && RUSH_DEADLINE_RE.test(f.quote),
+    );
+    for (const rush of rushDeadlines) {
+      out.push(
+        makeFinding({
+          ruleId: 'conflict:rush-complex',
+          label: 'Unclear',
+          category: 'date',
+          topic: 'deadline',
+          priority: 'Blocking',
+          reason: 'Timeline contradiction: a 1–3 day deadline is paired with multiple complex features or platforms.',
+          question: `You asked for delivery in “${rush.quote}” alongside complex features. Can we extend the timeline or launch a smaller first version?`,
+          start: rush.start,
+          end: rush.end,
+          quote: rush.quote,
           related,
         }),
       );

@@ -10,14 +10,17 @@ describe('Phase 14: client link codec and schema', () => {
     fc.assert(
       fc.property(
         fc.stringMatching(/^[A-Z2-7]{8}$/),
-        fc.array(
-          fc.record({
-            id: fc.stringMatching(/^q\d{1,3}$/),
-            t: fc.constantFrom('date', 'single', 'multi', 'text', 'style') as fc.Arbitrary<'date' | 'single' | 'multi' | 'text' | 'style'>,
-            topic: fc.constantFrom('deadline', 'pages', 'features', 'style', 'budget'),
-            x: fc.string({ minLength: 3, maxLength: 60 }),
-          }),
-          { minLength: 1, maxLength: 8 },
+        fc.uniqueArray(
+          fc
+            .record({
+              id: fc.stringMatching(/^q\d{1,3}$/),
+              t: fc.constantFrom('date', 'single', 'multi', 'text', 'style') as fc.Arbitrary<'date' | 'single' | 'multi' | 'text' | 'style'>,
+              topic: fc.constantFrom('deadline', 'pages', 'features', 'style', 'budget'),
+              x: fc.string({ minLength: 3, maxLength: 60 }),
+            })
+            // A choice question must offer choices, and every id in a link is unique.
+            .map((q) => (q.t === 'single' || q.t === 'multi' ? { ...q, o: ['Yes', 'No'] } : q)),
+          { minLength: 1, maxLength: 8, selector: (q) => q.id },
         ),
         (id, q) => {
           const payload: LinkPayload = { v: 1, id, sv: 1, q, part: [1, 1], h: 'abc123def456' };

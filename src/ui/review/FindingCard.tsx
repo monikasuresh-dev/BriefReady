@@ -1,4 +1,4 @@
-import { Crosshair, MessageSquareReply } from 'lucide-react';
+import { AlertTriangle, Crosshair, MessageSquareReply } from 'lucide-react';
 import type { Finding } from '../../engine';
 import { copy, TOPIC_LABELS } from '../copy';
 import { Button, Card, LabelChip } from '../primitives';
@@ -12,7 +12,9 @@ export interface FindingCardProps {
 export function FindingCard({ finding, focused, onShowInText }: FindingCardProps) {
   const topicTitle = TOPIC_LABELS[finding.topic] ?? finding.topic;
   const isFromReply = finding.source.startsWith('reply:');
+  const isConflict = finding.ruleId.startsWith('conflict:');
   const hasQuote = finding.label !== 'Missing' && (finding.start >= 0 || isFromReply) && finding.quote.length > 0;
+  const relatedQuotes = finding.related.map((ev) => ev.quote).filter((q) => q.length > 0);
 
   return (
     <div
@@ -25,6 +27,12 @@ export function FindingCard({ finding, focused, onShowInText }: FindingCardProps
           <div className="flex flex-wrap items-center gap-2">
             <LabelChip label={finding.label} />
             <span className="text-sm font-semibold">{topicTitle}</span>
+            {isConflict ? (
+              <span className="inline-flex items-center gap-1 rounded-full border border-(color:--accent-missing-border) bg-(--accent-missing-bg) px-2 py-0.5 text-[11px] font-semibold text-(color:--accent-missing-ink)">
+                <AlertTriangle aria-hidden="true" size={11} />
+                <span>Contradiction</span>
+              </span>
+            ) : null}
             {isFromReply ? (
               <span className="inline-flex items-center gap-1 rounded-full border border-(color:--accent-confirmed-border) bg-(--accent-confirmed-bg) px-2 py-0.5 text-[11px] font-medium text-(color:--accent-confirmed-ink)">
                 <MessageSquareReply aria-hidden="true" size={11} />
@@ -44,6 +52,13 @@ export function FindingCard({ finding, focused, onShowInText }: FindingCardProps
         ) : (
           <p className="mt-2.5 text-xs italic text-(color:--ink-muted)">{copy.notStated}</p>
         )}
+
+        {relatedQuotes.length > 0 ? (
+          <p className="mt-2 rounded-lg border border-(color:--accent-missing-border)/60 bg-(--accent-missing-bg)/50 px-2.5 py-1.5 text-xs text-(color:--accent-missing-ink)">
+            <span className="font-semibold">Conflicts with: </span>
+            {relatedQuotes.map((q) => `“${q}”`).join(', ')}
+          </p>
+        ) : null}
 
         <p className="mt-2 text-sm text-(color:--ink-secondary)">{finding.reason}</p>
 

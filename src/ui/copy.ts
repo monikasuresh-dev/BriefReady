@@ -134,3 +134,8 @@ export const TOPIC_LABELS: Readonly<Record<string, string>> = {
   'who-provides': 'Who provides materials',
   approval: 'Approval',
 };
+
+/** A readable name for a topic. Topics can come from a link or a file, so only own keys count ("constructor" is not a topic). */
+export function topicLabel(topic: string): string {
+  return Object.hasOwn(TOPIC_LABELS, topic) ? (TOPIC_LABELS[topic] ?? topic) : topic;
+}

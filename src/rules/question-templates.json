@@ -1,11 +1,11 @@
 {
   "simpleComplex": {
     "id": "conflict-simple-complex",
-    "scopePatterns": ["simple", "basic", "small", "minimal", "lightweight"],
+    "scopePatterns": ["simple", "basic", "small", "minimal", "lightweight", "one[\\s-]?page", "1[\\s-]?page", "single[\\s-]?page", "landing\\s+page"],
     "minComplexFeatures": 3,
     "priority": "Blocking",
-    "reason": "You asked for something simple alongside several complex features.",
-    "question": "You asked for something simple and also for several features. Which ones matter most for the first version?"
+    "reason": "Scope contradiction: asks for a simple or single-page build alongside multiple complex features or platforms.",
+    "question": "You asked for a simple or single-page build alongside several complex features. Which features belong in version one?"
   },
   "excludeInclude": {
     "id": "conflict-exclude-include",

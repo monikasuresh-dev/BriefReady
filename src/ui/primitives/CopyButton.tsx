@@ -12,10 +12,11 @@ export interface CopyButtonProps {
   text: string;
   label?: string;
   variant?: 'primary' | 'outline' | 'ghost';
+  onCopyAttempt?: () => void;
 }
 
 // Copies text and says what happened. Success clears after 1.8 seconds; a failure stays until the next try.
-export function CopyButton({ text, label = 'Copy', variant = 'outline' }: CopyButtonProps) {
+export function CopyButton({ text, label = 'Copy', variant = 'outline', onCopyAttempt }: CopyButtonProps) {
   const [state, setState] = useState<CopyState>('idle');
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -23,6 +24,7 @@ export function CopyButton({ text, label = 'Copy', variant = 'outline' }: CopyBu
 
   async function copy(): Promise<void> {
     clearTimeout(timer.current);
+    onCopyAttempt?.();
     try {
       await navigator.clipboard.writeText(text);
       setState('copied');

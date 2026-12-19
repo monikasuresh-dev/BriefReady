@@ -1,3 +1,4 @@
+import { markdownInline } from '../generate/markdown';
 import type { ChangeItem, ChangeSet } from './diff';
 
 export type ChangeDecision = 'accept' | 'keep' | 'ask' | 'park' | 'ignore';
@@ -18,9 +19,11 @@ export function changeNote(
   ];
   for (const item of changeSet.items) {
     const decision = decisions[item.id] ?? 'keep';
-    const v1Part = item.locked ? `Version 1: “${item.locked.evidence.quote}” | ` : '';
+    const v1Part = item.locked
+      ? `Version ${changeSet.baselineVersion ?? 1}: “${markdownInline(item.locked.evidence.quote)}” | `
+      : '';
     lines.push(
-      `- **[${item.kind.toUpperCase()}] ${item.label}** (${decision}): ${v1Part}Later: “${item.later.evidence.quote}”`,
+      `- **[${item.kind.toUpperCase()}] ${item.label}** (${decision}): ${v1Part}Later: “${markdownInline(item.later.evidence.quote)}”`,
     );
   }
   return lines.join('\n');

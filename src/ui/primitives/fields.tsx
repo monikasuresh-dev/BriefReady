@@ -1,5 +1,11 @@
 import { useId } from 'react';
-import type { ReactNode, InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  RefObject,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from 'react';
 import { cx } from './cx';
 
 interface FieldFrameProps {
@@ -64,17 +70,23 @@ export function TextArea({
   label,
   hint,
   error,
+  textareaRef,
+  compact = false,
   ...rest
-}: FieldExtras & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'className' | 'id'>) {
+}: FieldExtras & {
+  textareaRef?: RefObject<HTMLTextAreaElement | null>;
+  compact?: boolean;
+} & Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'className' | 'id'>) {
   const id = useId();
   return (
     <Frame id={id} label={label} hint={hint} error={error}>
       <textarea
         {...rest}
+        ref={textareaRef}
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
-        className={cx(control, 'min-h-28 py-2')}
+        className={cx(control, compact ? 'min-h-11 py-2 leading-snug' : 'min-h-28 py-2')}
       />
     </Frame>
   );

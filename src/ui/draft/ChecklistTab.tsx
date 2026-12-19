@@ -12,11 +12,20 @@ export interface CustomChecklistItem {
 export interface ChecklistTabProps {
   result: AnalysisResult;
   ticks: Readonly<Record<string, boolean>>;
+  customItems: readonly CustomChecklistItem[];
   onToggle: (id: string) => void;
+  onAddCustomItem: (text: string) => void;
+  onRemoveCustomItem: (id: string) => void;
 }
 
-export function ChecklistTab({ result, ticks, onToggle }: ChecklistTabProps) {
-  const [customItems, setCustomItems] = useState<CustomChecklistItem[]>([]);
+export function ChecklistTab({
+  result,
+  ticks,
+  customItems,
+  onToggle,
+  onAddCustomItem,
+  onRemoveCustomItem,
+}: ChecklistTabProps) {
   const [draftText, setDraftText] = useState('');
   const [error, setError] = useState<string | undefined>(undefined);
 
@@ -33,7 +42,7 @@ export function ChecklistTab({ result, ticks, onToggle }: ChecklistTabProps) {
       return;
     }
     setError(undefined);
-    setCustomItems((prev) => [...prev, { id: `custom-${prev.length + 1}-${trimmed.slice(0, 12)}`, text: trimmed }]);
+    onAddCustomItem(trimmed);
     setDraftText('');
   }
 
@@ -95,7 +104,7 @@ export function ChecklistTab({ result, ticks, onToggle }: ChecklistTabProps) {
                   <button
                     type="button"
                     aria-label={`Remove ${item.text}`}
-                    onClick={() => setCustomItems((prev) => prev.filter((c) => c.id !== item.id))}
+                    onClick={() => onRemoveCustomItem(item.id)}
                     className="inline-flex size-8 items-center justify-center rounded-lg text-(color:--ink-muted) hover:bg-(--bg-surface-muted) hover:text-(color:--ink-primary)"
                   >
                     <Trash2 aria-hidden="true" size={14} />

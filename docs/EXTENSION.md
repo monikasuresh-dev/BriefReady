@@ -14,7 +14,10 @@
 
 ## Limits & manual test checklist
 
-- `chrome://extensions` or Chrome Web Store -> shows restricted-page notice + paste fallback.
-- Built-in PDF viewer -> shows PDF notice + paste fallback.
-- Google Docs / Figma -> shows canvas-editor notice + paste fallback.
-- Long brief or job post -> reviews selected or main text with highlights and copyable questions.
+- `chrome://extensions` or Chrome Web Store -> displays a restricted-page notice with a paste fallback because Chrome prevents normal script injection on these pages.
+- Built-in PDF viewer -> displays a PDF limitation notice with a paste fallback when direct text extraction is unavailable.
+- Google Docs / Figma -> displays a canvas-editor limitation notice with a paste fallback when document content cannot be accessed through the page DOM.
+- Long brief or job post -> extracts available selected or main-page text, runs it through the BriefReady analysis engine, and displays findings, highlights, and copyable clarification questions.
+- Empty text selection -> displays a notice asking the user to select text before using **Read selected text**.
+- Local file URLs -> requires the appropriate Chrome file access permission before webpage content can be extracted.
+- Cross-origin frames -> content that cannot be accessed due to browser security restrictions is excluded from extraction.

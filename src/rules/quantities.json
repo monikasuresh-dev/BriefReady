@@ -66,12 +66,12 @@
     "question": "Can you give an exact number instead of a range?"
   },
   "budgetRange": {
-    "pattern": "(?:between\\s+)?(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)\\s?[\\d,]+(?:\\.\\d+)?k?\\s*(?:to|-|and|or)\\s*(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)?\\s?[\\d,]+(?:\\.\\d+)?k?|(?:around|about|roughly|approx\\.?|approximately|~)\\s*(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)\\s?[\\d,]+(?:\\.\\d+)?k?",
+    "pattern": "(?:between\\s+)?(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)\\s?[\\d,]{1,15}(?:\\.\\d{1,9})?k?\\s*(?:to|-|and|or)\\s*(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)?\\s?[\\d,]{1,15}(?:\\.\\d{1,9})?k?|(?:around|about|roughly|approx\\.?|approximately|~)\\s*(?:(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)\\s?[\\d,]{1,15}(?:\\.\\d{1,9})?k?|[\\d,]{1,15}(?:\\.\\d{1,9})?k\\b)|(?:between\\s+)?[\\d,]{1,15}(?:\\.\\d{1,9})?k\\s*(?:to|-|and|or)\\s*[\\d,]{1,15}(?:\\.\\d{1,9})?k\\b",
     "reason": "A budget range or rough estimate was given rather than one confirmed figure.",
     "question": "What exact budget ceiling should we plan within for version one?"
   },
   "budget": {
-    "currencyPattern": "(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)\\s?[\\d,]+(?:\\.\\d+)?(?:k|\\s?lakhs?)?|[\\d,]+(?:\\.\\d+)?(?:k|\\s+lakhs?)?\\s?(?:rupees?|dollars?|rs\\.?|inr|usd|gbp|eur)|[\\d,]+(?:\\.\\d+)?\\s+lakhs?|budget\\s+of\\s+(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)?\\s?[\\d,]+(?:\\.\\d+)?k?",
+    "currencyPattern": "(?:rs\\.?|inr|usd|gbp|eur|\\$|\\u20b9|\\u00a3|\\u20ac)\\s?[\\d,]{1,15}(?:\\.\\d{1,9})?(?:k|\\s?lakhs?)?|[\\d,]{1,15}(?:\\.\\d{1,9})?(?:k|\\s+lakhs?)?\\s?(?:rupees?|dollars?|rs\\.?|inr|usd|gbp|eur)|[\\d,]{1,15}(?:\\.\\d{1,9})?\\s+lakhs?|budget\\s+(?:of|is|:)?\\s*[\\d,]{1,15}(?:\\.\\d{1,9})?k\\b|(?:under|within|max(?:imum)?|up\\s+to|capped\\s+at|cap\\s+of)\\s+[\\d,]{1,15}(?:\\.\\d{1,9})?k\\b|[\\d,]{1,15}(?:\\.\\d{1,9})?k\\s+budget\\b",
     "cueWords": [
       "budget",
       "spend",

@@ -67,7 +67,22 @@ export function segmentContaining<T extends { start: number; end: number }>(
   span: { start: number; end: number },
   segments: readonly T[],
 ): T | undefined {
-  return segments.find((segment) => segment.start <= span.start && span.end <= segment.end);
+  // Segments are sorted and never overlap, so binary-search the last one that starts at or before the span.
+  let lo = 0;
+  let hi = segments.length - 1;
+  let found = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    const candidate = segments[mid];
+    if (candidate !== undefined && candidate.start <= span.start) {
+      found = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  const segment = found >= 0 ? segments[found] : undefined;
+  return segment !== undefined && span.end <= segment.end ? segment : undefined;
 }
 
 const AND = /\band\b/giu;

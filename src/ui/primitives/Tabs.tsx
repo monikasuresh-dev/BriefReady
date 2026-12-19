@@ -12,17 +12,21 @@ export interface TabsProps {
   label: string;
   tabs: TabItem[];
   defaultTabId?: string;
+  activeTabId?: string;
   onChange?: (id: string) => void;
 }
 
 // WAI-ARIA tabs: one tab stop, arrow keys move between tabs, Home and End jump to the ends.
-export function Tabs({ label, tabs, defaultTabId, onChange }: TabsProps) {
+export function Tabs({ label, tabs, defaultTabId, activeTabId, onChange }: TabsProps) {
   const base = useId();
-  const [activeId, setActiveId] = useState(defaultTabId ?? tabs[0]?.id ?? '');
+  const [internalId, setInternalId] = useState(defaultTabId ?? tabs[0]?.id ?? '');
+  const activeId = activeTabId ?? internalId;
   const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
 
   function select(id: string, moveFocus: boolean): void {
-    setActiveId(id);
+    if (activeTabId === undefined) {
+      setInternalId(id);
+    }
     onChange?.(id);
     if (moveFocus) buttons.current[id]?.focus();
   }

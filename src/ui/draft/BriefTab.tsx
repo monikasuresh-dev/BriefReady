@@ -1,7 +1,7 @@
 import { MessageSquareReply, RotateCcw } from 'lucide-react';
 import type { AnalysisResult } from '../../engine';
 import { copy } from '../copy';
-import { Button, Card, TextField } from '../primitives';
+import { Button, Card, TextArea } from '../primitives';
 
 export interface BriefTabProps {
   result: AnalysisResult;
@@ -14,7 +14,7 @@ export function BriefTab({ result, edits, onEdit, onReset }: BriefTabProps) {
   const findingById = new Map(result.findings.map((f) => [f.id, f]));
 
   return (
-    <div className="space-y-3.5">
+    <div className="space-y-3">
       {result.brief.map((field) => {
         const isEdited = edits[field.key] !== undefined;
         const displayValue = edits[field.key] ?? field.value;
@@ -23,10 +23,13 @@ export function BriefTab({ result, edits, onEdit, onReset }: BriefTabProps) {
           .map((id) => findingById.get(id))
           .filter((f): f is NonNullable<typeof f> => f !== undefined);
         const fromClientReply = sources.some((s) => s.source.startsWith('reply:'));
+        const rows = displayValue.length > 96 ? 3 : displayValue.length > 44 ? 2 : 1;
 
         return (
           <Card key={field.key}>
-            <TextField
+            <TextArea
+              compact
+              rows={rows}
               label={field.label}
               value={displayValue}
               placeholder="To be confirmed"

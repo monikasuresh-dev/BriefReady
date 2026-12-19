@@ -1,5 +1,5 @@
 # BriefReady Roadmap
 
-- Additional project templates (event production, mobile game, photography).
-- Optional multi-language rule packs (maintaining the 100% offline browser-only promise).
-- Export templates for Notion / Linear Markdown import.
+- **Expanded Project Templates:** Add templates for event production, mobile game development, and photography projects.
+- **Multi-language Support:** Introduce optional language-specific rule packs while preserving the 100% offline, browser-only architecture.
+- **Additional Export Integrations:** Support export formats compatible with Notion and Linear Markdown import.
